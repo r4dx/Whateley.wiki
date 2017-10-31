@@ -7,7 +7,7 @@ Table represents "space" and each cell represents "molecule".
 First we create random table with random operations inside each cell and then start to execute cells left-to-right top-to-bottom.
 Two required parameters in order for self-replication to exist are Turing completeness of language executed in each cell and ability for cells to interact.
 
-# Language - minimal operations
+# Language - minimal set of operations
 
 
 # Turing completeness
