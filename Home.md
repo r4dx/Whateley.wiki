@@ -1,0 +1,21 @@
+# Abstract
+Whateley project's main aim is to define the minimum rules needed to create an environment in which self-replication is possible and once achieved is dominating. The major inspiration for this project is [Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis) theories such as [RNA world](https://en.wikipedia.org/wiki/RNA_world). What is minimal requirements for environment in order to create self-replicating mechanisms? Are self-replication and randomness is the only key elements for starting a natural selection?
+
+# Method
+One of the interesting and easily implemented models describing environment in question is 2 dimensional table - each cell is executable program.
+Table represents "space" and each cell represents "molecule".
+First we create random table with random operations inside each cell and then start to execute cells left-to-right top-to-bottom.
+Two required parameters in order for self-replication to exist are Turing completeness of language executed in each cell and ability for cells to interact.
+
+# Language - minimal operations
+
+
+# Turing completeness
+
+# Links
+[RNA world](https://en.wikipedia.org/wiki/RNA_world)
+[Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis)
+[John Von Neumann Theory of Self-replicating Automata](http://cba.mit.edu/events/03.11.ASE/docs/VonNeumann.pdf)
+[Self-replicating machine](https://en.wikipedia.org/wiki/Self-replicating_machine)
+[Cellular automation](https://en.wikipedia.org/wiki/Cellular_automaton)
+[Turin completeness](https://en.wikipedia.org/wiki/Turing_completeness)
