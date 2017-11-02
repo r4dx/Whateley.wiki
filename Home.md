@@ -9,7 +9,6 @@ Two required parameters in order for self-replication to exist are Turing comple
 
 # Language - minimal set of operations
 
-
 # Turing completeness
 
 # Links
@@ -19,3 +18,5 @@ Two required parameters in order for self-replication to exist are Turing comple
 1. [Self-replicating machine](https://en.wikipedia.org/wiki/Self-replicating_machine)
 1. [Cellular automation](https://en.wikipedia.org/wiki/Cellular_automaton)
 1. [Turin completeness](https://en.wikipedia.org/wiki/Turing_completeness)
+1. [Conway's Game of Life](http://www.conwaylife.com/wiki/Conway%27s_Game_of_Life)
+1. [Wireworld](https://en.wikipedia.org/wiki/Wireworld)
