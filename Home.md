@@ -21,7 +21,7 @@ Another thing seems required for natural selection is place for randomness - it'
 2. Increment
 3. Decrement
 
-# Turing completeness
+## Turing completeness
 
 # Links
 ## Biology
