@@ -36,7 +36,7 @@ Nonetheless let's consider the example on how to implement self-replication in t
 
 First, let's see how easier algorithm will work - this one moves itself into next cell.
 
-`Set register_1, End
+```Set register_1, End
 Set register_2, 1
 
 Loop:
@@ -48,7 +48,7 @@ JumpIfZero register_1, End
 JumpIfZero register_2, Loop
 End:
 Stop
-`
+```
 
 This one does self-replication in case there's enough material around:
 `
