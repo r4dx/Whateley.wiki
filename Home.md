@@ -13,17 +13,46 @@ Let's also assume that each operation is undivided, can't be just copied or over
 
 Another thing seems required for natural selection is place for randomness - it'll be one and only one self-replication molecule in the end with all it's flaws if there's not for randomness.
 
-# Language - minimal set of operations
+# Language - SRL - self-replication language
+
+## Overview
+
+## Memory model
 
 ## Registers
 
-## Operations
+## Operators
 
 1. CompareAndSwap
 2. Increment
 3. Decrement
+4. JumpIfZero
 
 ## Turing completeness
+Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
+Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpAndZero is branch operator and O(memory) number of variable are available as per memory model.
+
+Nonetheless let's consider the example on how to implement self-replication in terms of SRL. 
+
+First, let's see how easier algorithm will work - this one moves itself into next cell.
+
+`Set register_1, End
+Set register_2, 1
+
+Loop:
+Set register_3, current_cell:x
+Increment register_3
+Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
+Decrement register_1
+JumpIfZero register_1, End
+JumpIfZero register_2, Loop
+End:
+Stop
+`
+
+This one does self-replication in case there's enough material around:
+`
+`
 
 # Links
 ## Biology
