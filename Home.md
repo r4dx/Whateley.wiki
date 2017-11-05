@@ -18,6 +18,9 @@ Another thing seems required for natural selection is place for randomness - it'
 ## Overview
 
 ## Memory model
+1. Memory address - cell:x, cell:y, index
+1. One operation with all arguments consumes exactly one memory item
+1. One can't erase / override memory content - only swap.
 
 ## Registers
 
@@ -36,19 +39,37 @@ Set register_1, End
 Set register_2, 1
 
 Loop:
-Set register_3, current_cell:x
-Increment register_3
-Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
-Decrement register_1
-JumpIfZero register_1, End
-JumpIfZero register_2, Loop
+  Set register_3, current_cell:x
+  Increment register_3
+  Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
+  Decrement register_1
+  JumpIfZero register_1, End
+  JumpIfZero register_2, Loop
+End:
+  Stop
+```
+
+This one does self-replication to the right cell in case there's enough material in the left cell - left cell has all needed operations, this program arranges it in the right order:
+```
+Set register_1, End
+Set register_2, 1
+
+Loop:
+  Set register_3, current_cell:x # register_3 contains x coordinate of the cell to the left
+  Decrement register_3
+  Set register_4, current_cell:x # register_4 contains x coordinate of the cell to the right
+  Increment register_4
+
+  JumpIfNotEquals <register_3, current_cell:y>[register_1], 
+
+  Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
+  Decrement register_1
+  JumpIfZero register_1, End
+  JumpIfZero register_2, Loop
+
 End:
 Stop
 ```
-
-This one does self-replication in case there's enough material around:
-`
-`
 
 # Links
 ## Biology
