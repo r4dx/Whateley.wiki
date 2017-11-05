@@ -23,11 +23,6 @@ Another thing seems required for natural selection is place for randomness - it'
 
 ## Operators
 
-1. CompareAndSwap
-2. Increment
-3. Decrement
-4. JumpIfZero
-
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
 Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpAndZero is branch operator and O(memory) number of variable are available as per memory model.
