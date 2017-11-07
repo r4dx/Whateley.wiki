@@ -36,7 +36,6 @@ First, let's see how easier algorithm will work - this one moves itself into nex
 
 ```
 Set register_1, End
-Set register_2, 1
 
 Loop:
   Set register_3, current_cell:x
@@ -44,7 +43,7 @@ Loop:
   Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
   Decrement register_1
   JumpIfZero register_1, End
-  JumpIfZero register_2, Loop
+  Jump Loop
 End:
   Stop
 ```
@@ -52,7 +51,6 @@ End:
 This one does self-replication to the right cell in case there's enough material in the left cell - left cell has all needed operations, this program arranges it in the right order:
 ```
 Set register_1, End
-Set register_2, 1
 
 Loop:
   Set register_3, current_cell:x # register_3 contains x coordinate of the cell to the left
@@ -60,16 +58,24 @@ Loop:
   Set register_4, current_cell:x # register_4 contains x coordinate of the cell to the right
   Increment register_4
 
-  JumpIfNotEquals <register_3, current_cell:y>[register_1], 
+  Set register_5, 0
 
-  Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
+SearchForOperator:
+  Increment register_5
+  JumpIfEquals register_5, SizeofCell, End
+  JumpIfNotEquals <register_3, current_cell:y>[register_5], <current_cell:x, current_cell:y>[register_1], SearchForOperator
+
+  Swap <register_3, current_cell:y>[register_5], <register_4, current_cell:y>[register_1]
   Decrement register_1
   JumpIfZero register_1, End
-  JumpIfZero register_2, Loop
+  Jump Loop
 
 End:
 Stop
 ```
+
+## Execution
+### Dealing with infinite loops
 
 # Links
 ## Biology
