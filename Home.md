@@ -37,9 +37,10 @@ First, let's see how easier algorithm will work - this one moves itself into nex
 ```
 Set register_1, End
 
+Set register_3, current_cell:x
+Increment register_3
+
 Loop:
-  Set register_3, current_cell:x
-  Increment register_3
   Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
   Decrement register_1
   JumpIfZero register_1, End
