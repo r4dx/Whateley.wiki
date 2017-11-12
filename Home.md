@@ -17,10 +17,21 @@ Another thing seems required for natural selection is place for randomness - it'
 
 ## Overview
 
+## Execution
+1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even there are operators that swap content with other cells.
+
+### Dealing with infinite loops
+
+
 ## Memory model
 1. Memory address - cell:x, cell:y, index
-1. One operation with all arguments consumes exactly one memory item
+1. One operation with all arguments consumes exactly one memory item (no matter how many arguments it uses)
 1. One can't erase / override memory content - only swap.
+
+## Data types
+
+1. Long - 64 bits
+2. Address - <Long, Long, Long>
 
 ## Registers
 
@@ -41,7 +52,7 @@ Set register_3, current_cell:x
 Increment register_3
 
 Loop:
-  Swap <register_3, current_cell:y>[register_1], <current_cell:x, current_cell:y>[register_1]
+  Swap <register_3, current_cell:y, register_1>, <current_cell:x, current_cell:y, register_1>
   Decrement register_1
   JumpIfZero register_1, End
   Jump Loop
@@ -64,9 +75,9 @@ Loop:
 SearchForOperator:
   Increment register_5
   JumpIfEquals register_5, SizeofCell, End
-  JumpIfNotEquals <register_3, current_cell:y>[register_5], <current_cell:x, current_cell:y>[register_1], SearchForOperator
+  JumpIfNotEquals <register_3, current_cell:y, register_5>, <current_cell:x, current_cell:y, register_1>, SearchForOperator
 
-  Swap <register_3, current_cell:y>[register_5], <register_4, current_cell:y>[register_1]
+  Swap <register_3, current_cell:y, register_5>, <register_4, current_cell:y, register_1>
   Decrement register_1
   JumpIfZero register_1, End
   Jump Loop
@@ -74,9 +85,6 @@ SearchForOperator:
 End:
 Stop
 ```
-
-## Execution
-### Dealing with infinite loops
 
 # Links
 ## Biology
