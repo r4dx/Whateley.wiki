@@ -30,8 +30,9 @@ Another thing seems required for natural selection is place for randomness - it'
 
 ## Data types
 
-1. Long - 64 bits
-2. Address - <Long, Long, Long>
+1. Long - 64 bits - can be cell content, operator argument
+1. Address - <Long, Long, Long> - can be cell content, operator argument
+1. Operator - can be cell content
 
 ## Registers
 
@@ -39,7 +40,7 @@ Another thing seems required for natural selection is place for randomness - it'
 
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
-Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpAndZero is branch operator and O(memory) number of variable are available as per memory model.
+Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpAndZero is branch operator and O(cells * items_inside_cell) number of variables are available as per memory model.
 
 Nonetheless let's consider the example on how to implement self-replication in terms of SRL. 
 
