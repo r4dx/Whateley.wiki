@@ -31,6 +31,7 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 
 ## Data types
 | Name     | Description        | Restrictions                           |
+|----------|--------------------|----------------------------------------|
 | Long     | 64 bits            | Can be cell content, operator argument |
 | Address  | <Long, Long, Long> | can be cell content, operator argument |
 | Operator | See below          | Can be cell content 
