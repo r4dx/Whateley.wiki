@@ -16,13 +16,14 @@ Another thing seems required for natural selection is place for randomness - it'
 # Language
 
 ## Overview
-Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative language to emulate described behavior.
+Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative language with limited set of operators, with memory model where memory item cannot be overridden, only swapped with another item. It's executed inside virtual machine with the same name.
 
 ## Execution
 1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even when there are operators that swap operators with other cells.
 
 ### Dealing with infinite loops
-
+There's limit on how many operators can be inside one cell. Execution is passed to next cell when this limit is reached.
+Current limit is 10 * size_of_cell.
 
 ## Memory model
 1. Memory address - cell:x, cell:y, index
