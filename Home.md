@@ -53,6 +53,12 @@ Registers are 64 bit variables that initializes with 0 before each cell executio
 | JumpIfEquals _arg1_, _arg2_, _mem_    | Jump into _mem_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be address, register or int64       |
 | JumpIfNotEquals _arg1_, _arg2_, _mem_ | Jump into _mem_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be address, register or int64 |
 
+## Reserved words
+| Reserved word  | Description                                         |
+|----------------|-----------------------------------------------------|
+| current_cell:x | Represents x coordinate of cell that being executed |
+| current_cell:y | Represents y coordinate of cell that being executed |
+
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
 Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(cells * items_inside_cell) number of variables available as per memory model.
