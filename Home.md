@@ -30,10 +30,10 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 1. One can't erase / override memory content - only swap and otherwise reorganize.
 
 ## Data types
-
-1. Long - 64 bits - can be cell content, operator argument
-1. Address - <Long, Long, Long> - can be cell content, operator argument
-1. Operator - can be cell content
+| Name     | Description        | Restrictions                           |
+| Long     | 64 bits            | Can be cell content, operator argument |
+| Address  | <Long, Long, Long> | can be cell content, operator argument |
+| Operator | See below          | Can be cell content 
 
 ## Registers
 Registers are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables
@@ -58,6 +58,7 @@ Registers are 64 bit variables that initializes with 0 before each cell executio
 |----------------|-----------------------------------------------------|
 | current_cell:x | Represents x coordinate of cell that being executed |
 | current_cell:y | Represents y coordinate of cell that being executed |
+| operator_index | Current executing instruction index inside cell     |
 
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
