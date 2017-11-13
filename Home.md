@@ -11,7 +11,7 @@ Two required parameters in order for self-replication to exist are Turing comple
 
 Let's also assume that each operation is undivided, can't be just copied or overridden - only moved to another place. This will allow us to restrict existence of molecules that override any environment they're in and will allow natural selection to work in general.
 
-Another thing seems required for natural selection is place for randomness - it'll be one and only one self-replication molecule in the end with all it's flaws if there's not for randomness.
+Another thing seems required for natural selection is place for randomness - it'll be one and only one self-replication molecule in the end with all it's flaws if not for randomness.
 
 # Language
 
