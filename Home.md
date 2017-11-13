@@ -1,7 +1,7 @@
 
 
 # Abstract
-Whateley project's main aim is to define the minimum rules needed to create an environment in which self-replication is possible and once achieved is dominating. The major inspiration for this project is [Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis) theories such as [RNA world](https://en.wikipedia.org/wiki/RNA_world). What is minimal requirements for environment in order to create self-replicating mechanisms? Are self-replication and randomness is the only key elements for starting a natural selection?
+Whateley project's main aim is to define the minimum rules needed to create an environment in which self-replication is possible and once achieved is dominating. The major inspiration for this project is [Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis) theories such as [RNA world](https://en.wikipedia.org/wiki/RNA_world). What is minimal requirements for environment in order to create self-replicating mechanisms? Are self-replication and randomness the only key elements for starting natural selection?
 
 # Method
 One of the interesting and easily implemented models describing environment in question is 2 dimensional table - each cell is executable program.
@@ -9,16 +9,17 @@ Table represents "space", each cell represents "molecule" and each operation is 
 First we create random table with random operations inside each cell and then start to execute cells left-to-right top-to-bottom.
 Two required parameters in order for self-replication to exist are Turing completeness of language executed in each cell and ability for cells to interact. 
 
-Let's also assume that each operation is undivided, can't be just copied or overridden - only moved to another place. This will allow us to restrict existence of molecules that override any environment they're in and will allow natural selection in general.
+Let's also assume that each operation is undivided, can't be just copied or overridden - only moved to another place. This will allow us to restrict existence of molecules that override any environment they're in and will allow natural selection to work in general.
 
 Another thing seems required for natural selection is place for randomness - it'll be one and only one self-replication molecule in the end with all it's flaws if there's not for randomness.
 
-# Language - SRL - self-replication language
+# Language
 
 ## Overview
+Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative language to emulate described behavior.
 
 ## Execution
-1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even there are operators that swap content with other cells.
+1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even when there are operators that swap operators with other cells.
 
 ### Dealing with infinite loops
 
@@ -26,7 +27,7 @@ Another thing seems required for natural selection is place for randomness - it'
 ## Memory model
 1. Memory address - cell:x, cell:y, index
 1. One operation with all arguments consumes exactly one memory item (no matter how many arguments it uses)
-1. One can't erase / override memory content - only swap.
+1. One can't erase / override memory content - only swap and otherwise reorganize.
 
 ## Data types
 
@@ -35,16 +36,21 @@ Another thing seems required for natural selection is place for randomness - it'
 1. Operator - can be cell content
 
 ## Registers
+Registers are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables
 
 ## Operators
-
+| Operator | Arguments | Result | Description                   |
+|----------|-----------|--------|-------------------------------|
+|Stop      |     -     |    -   |  Stops the execution of cell  |
+|          |           |        |                               |
+|          |           |        |                               |
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
-Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpAndZero is branch operator and O(cells * items_inside_cell) number of variables are available as per memory model.
+Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(cells * items_inside_cell) number of variables available as per memory model.
 
-Nonetheless let's consider the example on how to implement self-replication in terms of SRL. 
+Nonetheless let's consider some examples on how to implement self-replication in terms of Eeagl.
 
-First, let's see how easier algorithm will work - this one moves itself into next cell.
+First, let's see how easier algorithm will work - this one moves the cell to the right.
 
 ```
 Set register_1, End
