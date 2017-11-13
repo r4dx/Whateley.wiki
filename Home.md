@@ -39,11 +39,20 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 Registers are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables
 
 ## Operators
-| Operator | Arguments | Result | Description                   |
-|----------|-----------|--------|-------------------------------|
-|Stop      |     -     |    -   |  Stops the execution of cell  |
-|          |           |        |                               |
-|          |           |        |                               |
+
+| Operator                              | Description                                                                                        |
+|---------------------------------------|----------------------------------------------------------------------------------------------------|
+| Stop                                  | Stops execution of current cell                                                                    |
+| Data _long64_                         | Represents 64 bits stored in the cell. Ignored during the execution                                |
+| Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, address or int64       |
+| Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
+| Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                       |
+| Swap _mem1_, _mem2_                   | Swaps content of 2 memory items. _mem1_ and _mem2_ can only be addresses                           |
+| Jump _mem_                            | Jumps into _mem_. _mem_ can only be address                                                        |
+| JumpIfZero _reg_, _mem_               | Jumps into _mem_ if _reg_ is 0. _reg_ can only be register, _mem_ - address                        |
+| JumpIfEquals _arg1_, _arg2_, _mem_    | Jump into _mem_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be address, register or int64       |
+| JumpIfNotEquals _arg1_, _arg2_, _mem_ | Jump into _mem_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be address, register or int64 |
+
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
 Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(cells * items_inside_cell) number of variables available as per memory model.
