@@ -44,8 +44,8 @@ Registers are 64 bit variables that initializes with 0 before each cell executio
 | Operator                              | Description                                                                                        |
 |---------------------------------------|----------------------------------------------------------------------------------------------------|
 | Stop                                  | Stops execution of current cell                                                                    |
-| Data _long64_                         | Represents 64 bits stored in the cell. Ignored during the execution                                |
-| Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, reference or int64       |
+| Data _long64_                         | Represents 64 bits stored in the cell. Ignored during execution                                |
+| Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, reference or int64. N.B. Content of memory item by the reference is copied in case reference has been passed.       |
 | Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
 | Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                       |
 | Swap _ref1_, _ref2_                   | Swaps content of 2 memory items. _ref1_ and _ref2_ can only be references                           |
