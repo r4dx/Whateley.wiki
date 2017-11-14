@@ -34,7 +34,7 @@ Current limit is 10 * size_of_cell.
 | Name      | Description        | Restrictions                           |
 |-----------|--------------------|----------------------------------------|
 | Long      | 64 bits            | Can be cell content, operator argument |
-| Reference | <Long, Long, Long> | Can be cell content, operator argument |
+| Reference | <RegOrLong, RegOrLong, RegOrLong> is the only syntax to pass reference and is automatically dereferenced in the process. RegOrLong can be Long (int64 constant) or register. | Can be cell content, operator argument |
 | Operator  | See below          | Can be cell content 
 
 ## Registers
@@ -51,8 +51,8 @@ Registers are 64 bit variables that initializes with 0 before each cell executio
 | Swap _ref1_, _ref2_                   | Swaps content of 2 memory items. _ref1_ and _ref2_ can only be references                           |
 | Jump _ref_                            | Jumps into _ref_. _ref_ can only be reference                                                        |
 | JumpIfZero _reg_, _ref_               | Jumps into _ref_ if _reg_ is 0. _reg_ can only be register, _ref_ - reference                        |
-| JumpIfEquals _arg1_, _arg2_, _ref_    | Jump into _ref_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64       |
-| JumpIfNotEquals _arg1_, _arg2_, _ref_ | Jump into _ref_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64 |
+| JumpIfEquals _arg1_, _arg2_, _ref_    | Jump into _ref_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
+| JumpIfNotEquals _arg1_, _arg2_, _ref_ | Jump into _ref_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed. |
 | SetRandom _reg_, _long64_ | Sets random number (0, _long64_) to _reg_ |
 
 ## Reserved words
