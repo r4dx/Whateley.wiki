@@ -31,29 +31,28 @@ Current limit is 10 * size_of_cell.
 1. One can't erase / override memory content - only swap and otherwise reorganize.
 
 ## Data types
-| Name     | Description        | Restrictions                           |
-|----------|--------------------|----------------------------------------|
-| Long     | 64 bits            | Can be cell content, operator argument |
-| Address  | <Long, Long, Long> | Can be cell content, operator argument |
-| Operator | See below          | Can be cell content 
+| Name      | Description        | Restrictions                           |
+|-----------|--------------------|----------------------------------------|
+| Long      | 64 bits            | Can be cell content, operator argument |
+| Reference | <Long, Long, Long> | Can be cell content, operator argument |
+| Operator  | See below          | Can be cell content 
 
 ## Registers
 Registers are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables: register_1 to register_5.
 
 ## Operators
-
 | Operator                              | Description                                                                                        |
 |---------------------------------------|----------------------------------------------------------------------------------------------------|
 | Stop                                  | Stops execution of current cell                                                                    |
 | Data _long64_                         | Represents 64 bits stored in the cell. Ignored during the execution                                |
-| Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, address or int64       |
+| Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, reference or int64       |
 | Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
 | Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                       |
-| Swap _mem1_, _mem2_                   | Swaps content of 2 memory items. _mem1_ and _mem2_ can only be addresses                           |
-| Jump _mem_                            | Jumps into _mem_. _mem_ can only be address                                                        |
-| JumpIfZero _reg_, _mem_               | Jumps into _mem_ if _reg_ is 0. _reg_ can only be register, _mem_ - address                        |
-| JumpIfEquals _arg1_, _arg2_, _mem_    | Jump into _mem_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be address, register or int64       |
-| JumpIfNotEquals _arg1_, _arg2_, _mem_ | Jump into _mem_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be address, register or int64 |
+| Swap _mem1_, _mem2_                   | Swaps content of 2 memory items. _mem1_ and _mem2_ can only be references                           |
+| Jump _mem_                            | Jumps into _mem_. _mem_ can only be reference                                                        |
+| JumpIfZero _reg_, _mem_               | Jumps into _mem_ if _reg_ is 0. _reg_ can only be register, _mem_ - reference                        |
+| JumpIfEquals _arg1_, _arg2_, _mem_    | Jump into _mem_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64       |
+| JumpIfNotEquals _arg1_, _arg2_, _mem_ | Jump into _mem_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64 |
 | SetRandom _reg_, _long64_ | Sets random number (0, _long64_) to _reg_ |
 
 ## Reserved words
