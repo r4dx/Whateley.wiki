@@ -22,7 +22,7 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even when there are operators that swap operators with other cells.
 
 ### Dealing with infinite loops
-There's limit on how many operators can be inside one cell. Execution is passed to next cell when this limit is reached.
+There's limit on how many operators can be executed inside one cell. Execution is passed to next cell when this limit is reached.
 Current limit is 10 * size_of_cell.
 
 ## Memory model
