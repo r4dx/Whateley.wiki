@@ -120,7 +120,7 @@ Stop
 1. The bigger vocabulary the bigger All_possible_algorithms is
 1. All_possible_self_replication_algorithms grows as well on the other hand but not as fast (proof?)
 
-One interesting analogy from real-life world - molecules affect mostly on closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication could be less possible as any algorithm would be disrupted by any random molecule and could not protect itself (proof?)
+One interesting analogy from real-life world - molecules affect mostly on closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication would be less possible as any molecule will be disrupted by any random molecule (better/any proof?)
 
 To continue this analogy let's restrict how one cell affects others - it could only affect closest cells, reducing eeagl vocabulary significantly (need to change API).
 
