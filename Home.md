@@ -31,14 +31,15 @@ Current limit is 10 * size_of_cell.
 1. One can't erase / override memory content - only swap and otherwise reorganize.
 
 ## Data types
-| Name      | Description        | Restrictions                           |
-|-----------|--------------------|----------------------------------------|
-| Long      | 64 bits            | Can be cell content, operator argument |
-| Reference | <RegOrLong, RegOrLong, RegOrLong> is the only syntax to pass reference and is automatically dereferenced in the process. RegOrLong can be Long (int64 constant) or register. | Can be cell content, operator argument |
+| Name      | Description          | Restrictions                           |
+|-----------|----------------------|----------------------------------------|
+| Long      | 64 bits              | Can be cell content, operator argument |
+| Direction | <Up/Down/Left/Right/Same> - N.B. It doesn't convert to Long | |
+| Reference | <Direction, RegOrLong> is the only syntax to pass reference and is automatically dereferenced in the process. RegOrLong can be Long (int64 constant) or register. | Can be cell content, operator argument |
 | Operator  | See below          | Can be cell content 
 
 ## Registers
-Registers are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables: register_1 to register_5.
+Data registers (or just registers) are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables: register_1 to register_5.
 
 ## Operators
 | Operator                              | Description                                                                                        |
@@ -49,23 +50,21 @@ Registers are 64 bit variables that initializes with 0 before each cell executio
 | Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
 | Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                       |
 | Swap _ref1_, _ref2_                   | Swaps content of 2 memory items. _ref1_ and _ref2_ can only be references                           |
-| Jump _ref_                            | Jumps into _ref_. _ref_ can only be reference                                                        |
-| JumpIfZero _reg_, _ref_               | Jumps into _ref_ if _reg_ is 0. _reg_ can only be register, _ref_ - reference                        |
-| JumpIfEquals _arg1_, _arg2_, _ref_    | Jump into _ref_ if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
-| JumpIfNotEquals _arg1_, _arg2_, _ref_ | Jump into _ref_ if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed. |
+| Jump _addr_                           | Passes control to _addr_'s command within the same cell                                                        |
+| JumpIfZero _reg_, _addr_              | Passes control to _addr_'s command within the same cell if _reg_ is 0. _reg_ can only be register
+| JumpIfEquals _arg1_, _arg2_, _addr_   | Passes control to _addr_'s command within the same cell if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
+| JumpIfNotEquals _arg1_, _arg2_, _addr_ | Passes control to _addr_'s command within the same cell if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed. |
 | SetRandom _reg_, _long64_ | Sets random number (0, _long64_) to _reg_ |
 
 ## Reserved words
 | Reserved word  | Description                                         |
 |----------------|-----------------------------------------------------|
-| current_cell:x | Represents x coordinate of cell that being executed |
-| current_cell:y | Represents y coordinate of cell that being executed |
 | operator_index | Current executing instruction index inside cell     |
 | size_of_cell   | Maximum number of operators in cell - 1024          |
 
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
-Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(cells * items_inside_cell) number of variables available as per memory model.
+Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(items_inside_cell) number of variables available as per memory model.
 
 Nonetheless let's consider some examples on how to implement self-replication in terms of Eeagl.
 
@@ -74,11 +73,8 @@ First, let's see how easier algorithm will work - this one moves the cell to the
 ```
 Set register_1, End
 
-Set register_3, current_cell:x
-Increment register_3
-
 Loop:
-  Swap <register_3, current_cell:y, register_1>, <current_cell:x, current_cell:y, register_1>
+  Swap <Right, register_1>, <Same, register_1>
   Decrement register_1
   JumpIfZero register_1, End
   Jump Loop
@@ -91,19 +87,14 @@ This one does self-replication to the right cell in case there's enough material
 Set register_1, End
 
 Loop:
-  Set register_3, current_cell:x # register_3 contains x coordinate of the cell to the left
-  Decrement register_3
-  Set register_4, current_cell:x # register_4 contains x coordinate of the cell to the right
-  Increment register_4
-
   Set register_5, 0
 
 SearchForOperator:
   Increment register_5
   JumpIfEquals register_5, size_of_cell, End
-  JumpIfNotEquals <register_3, current_cell:y, register_5>, <current_cell:x, current_cell:y, register_1>, SearchForOperator
+  JumpIfNotEquals <Left, register_5>, <Same, register_1>, SearchForOperator
 
-  Swap <register_3, current_cell:y, register_5>, <register_4, current_cell:y, register_1>
+  Swap <Left, register_5>, <Right, register_1>
   Decrement register_1
   JumpIfZero register_1, End
   Jump Loop
@@ -113,7 +104,7 @@ Stop
 ```
 
 ## Considerations on vocabulary size
-1. Let's assume that word is operator with specific arguments. "Swap <1, 1, 1>, <1, 2, 1>" is one word and "Swap <1, 1, 1>, <1, 1, 2>" is another
+1. Let's assume that word is operator with specific arguments. "Swap <Same, 1>, <Up, 1>" is one word and "Swap <Same, 1>, <Same, 2>" is another
 1. Vocabulary is set of all possible words in that case
 
 1. Chance to meet self-replicating cell - All_possible_self_replication_algorithms / All_possible_algorithms
