@@ -34,7 +34,7 @@ Current limit is 10 * size_of_cell.
 | Name      | Description          | Restrictions                           |
 |-----------|----------------------|----------------------------------------|
 | Long      | 64 bits              | Can be cell content, operator argument |
-| Direction | <Up/Down/Left/Right/Same> - N.B. It doesn't convert to Long | |
+| Direction | <Up/Down/Left/Right/Same> - N.B. It doesn't convert to Long | Can be only part of Reference |
 | Reference | <Direction, RegOrLong> is the only syntax to pass reference and is automatically dereferenced in the process. RegOrLong can be Long (int64 constant) or register. | Can be cell content, operator argument |
 | Operator  | See below          | Can be cell content 
 
@@ -113,7 +113,7 @@ Stop
 
 One interesting analogy from real-life world - molecules affect mostly closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication would be less possible as any molecule will be disrupted by any random molecule (better/any proof?)
 
-To continue this analogy let's restrict how one cell affects others - it could only affect closest cells, reducing eeagl vocabulary significantly (need to change API).
+To continue this analogy let's restrict how one cell affects others - it could only affect closest cells, reducing eeagl vocabulary significantly.
 
 # Links
 ## Biology
