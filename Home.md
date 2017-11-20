@@ -113,7 +113,7 @@ Stop
 
 One interesting analogy from real-life world - molecules affect mostly closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication would be less possible as any molecule will be disrupted by any random molecule (better/any proof?)
 
-To continue this analogy let's restrict how one cell affects others - it could only affect closest cells, reducing eeagl vocabulary significantly.
+Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
 
 # Links
 ## Biology
