@@ -39,13 +39,12 @@ Current limit is 10000 * size_of_cell.
 | Operator  | See below          | Can be cell content 
 
 ## Registers
-Data registers (or just registers) are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are 5 registers to work as temporary variables: register_1 to register_5.
+Data registers (or just registers) are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 5 for now.
 
 ## Operators
 | Operator                              | Description                                                                                        |
 |---------------------------------------|----------------------------------------------------------------------------------------------------|
 | Stop                                  | Stops execution of current cell                                                                    |
-| Data _long64_                         | Represents 64 bits stored in the cell. Ignored during execution                                |
 | Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, reference or int64. N.B. Content of memory item by the reference is copied in case reference has been passed.       |
 | Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
 | Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                       |
@@ -64,7 +63,7 @@ Data registers (or just registers) are 64 bit variables that initializes with 0 
 
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
-Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(size_of_cell) number of variables available as per memory model.
+Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are Number_of_Registers of variables available as per memory model.
 
 Nonetheless let's consider some examples on how to implement self-replication in terms of Eeagl.
 
