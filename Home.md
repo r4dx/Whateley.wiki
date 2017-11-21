@@ -23,7 +23,7 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 
 ### Dealing with infinite loops
 There's limit on how many operators can be executed inside one cell. Execution is passed to next cell when this limit is reached.
-Current limit is 10 * size_of_cell.
+Current limit is 10000 * size_of_cell.
 
 ## Memory model
 1. Memory address - cell:x, cell:y, index
@@ -64,7 +64,7 @@ Data registers (or just registers) are 64 bit variables that initializes with 0 
 
 ## Turing completeness
 Turing completeness, meaning potential to implement any algorithm, makes it available for self-replication to exist - it's arguably even stronger statement than required as we need just a subset of all algorithms - algorithm to replicate itself in memory.
-Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(items_inside_cell) number of variables available as per memory model.
+Imperative language is Turing complete when it has branch operator and arbitrary number of variables. JumpIfZero is branch operator and there are O(size_of_cell) number of variables available as per memory model.
 
 Nonetheless let's consider some examples on how to implement self-replication in terms of Eeagl.
 
