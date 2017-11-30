@@ -225,7 +225,34 @@ One interesting analogy from real-life world - molecules affect mostly closest m
 
 Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
 
-## Chance of spontaneous self-replication
+### Chance of spontaneous self-replication
+Assumptions:
+1. 59 commands are required to implement self-replication in eeagl (see example above).
+1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
+1. Vocabulary size is sum of word power of each operator - operator word power is amount of all possible combinations of operator and its arguments
+Let's calculate each operator power
+### Set _reg_, _arg_
+The overall power is Power(_reg_) * Power(_arg_)
+Power of _reg_ is obviously Number_of_registers.
+There are 3 possibilities for _arg_:
+1. long64
+1. register
+1. reference
+thus Power(_arg_) = Power(long64) + Power(register) + Power(reference)
+
+Power(long64) = 2^{63}-1
+
+### Decrement _reg_
+It's Number_of_registers.
+### Increment _reg_
+It's Number_of_registers.
+### Add _reg1_, _reg2_
+### Swap _ref1_, _ref2_
+### Jump _addr_
+### JumpIfZero _reg_, _addr_
+### JumpIfEquals _arg1_, _arg2_, _addr_
+### JumpIfNotEquals _arg1_, _arg2_, _addr_
+### SetRandom _reg_, _long64_
 
 # Links
 ## Biology
