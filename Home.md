@@ -223,13 +223,9 @@ One interesting analogy from real-life world - molecules affect mostly closest m
 
 Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
 
-### Chance of spontaneous self-replication
-Assumptions:
-1. 59 commands are required to implement self-replication in eeagl (see example above).
-1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
-1. Vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments
+So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments.
 
-So the power vocabulary size is 1,252 * 2<sup>86</sup> + 1,25 * 2<sup>66</sup> + 1,25 * 2<sup>65</sup> + 1,567 * 2<sup>35</sup> + 1,562 * 2<sup>24</sup> + 1,589 * 2<sup>15</sup> + 1,25 * 2<sup>13</sup> + 2<sup>10</sup> + 1,562 * 2<sup>6</sup> + 1,25 * 2<sup>4</sup> - 9. 
+If we'll calculate vocabulary size it'll be 1,252 * 2<sup>86</sup> + 1,25 * 2<sup>66</sup> + 1,25 * 2<sup>65</sup> + 1,567 * 2<sup>35</sup> + 1,562 * 2<sup>24</sup> + 1,589 * 2<sup>15</sup> + 1,25 * 2<sup>13</sup> + 2<sup>10</sup> + 1,562 * 2<sup>6</sup> + 1,25 * 2<sup>4</sup> - 9. 
 
 See calculations for each operation below.
 
@@ -268,6 +264,11 @@ It's + Power(_arg_) * Power(_arg_) * size_of_cell. However it doesn't make sense
 The same as previous
 ### SetRandom _reg_, _long64_
 It's Number_Of_Registers * Power(long64) = 10 * (2<sup>63</sup> - 1) = 1,25 * 2<sup>66</sup> - 9
+
+### Chance of spontaneous self-replication
+Assumptions:
+1. 59 commands are required to implement self-replication in eeagl (see example above).
+1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
 
 # Links
 ## Biology
