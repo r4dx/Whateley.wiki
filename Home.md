@@ -55,7 +55,7 @@ Data registers (or just registers) are 64 bit variables that initializes with 0 
 | JumpIfZero _reg_, _addr_              | Passes control to _addr_'s command within the same cell if _reg_ is 0. _reg_ can only be register
 | JumpIfEquals _arg1_, _arg2_, _addr_   | Passes control to _addr_'s command within the same cell if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
 | JumpIfNotEquals _arg1_, _arg2_, _addr_ | Passes control to _addr_'s command within the same cell if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed. |
-| SetRandom _reg_, _long64_ | Sets random number (0, _long64_) to _reg_ |
+| SetRandom _reg_, _long64_ | Sets random number [0, _long64_) to _reg_ |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -106,32 +106,80 @@ Stop
 
 Here's one of possible self-replicating algorithms
 ```
-Set register_4, 0 # from
-Set register_6, Space_For_Copy # to
+Set register_2, Start
+Jump Get_Copy_Offset
+Start:
+JumpIfEquals register_4, Space_For_Copy, Found
 
-Jump Search_for_copy_offset # Copy can take more than 1 iteration, this function checks what's being copied before and sets register_4 with offset 
-
 Set register_6, Space_For_Copy # to
-Increment register_6, register_4
+Add register_6, register_4
 
 Loop:
   Set register_5, 0
 
 SearchForOperator:
+  JumpIfEquals <Left, register_5>, <Same, register_4>, SearchForOperator_Left
+  JumpIfEquals <Right, register_5>, <Same, register_4>, SearchForOperator_Right
+  JumpIfEquals <Up, register_5>, <Same, register_4>, SearchForOperator_Up
+  JumpIfEquals <Down, register_5>, <Same, register_4>, SearchForOperator_Down
   Increment register_5
-  JumpIfEquals register_5, size_of_cell, End
-  JumpIfNotEquals <Left, register_5>, <Same, register_4>, SearchForOperator
-  JumpIfNotEquals <Left, register_5>, <Same, register_4>, SearchForOperator
+  JumpIfEquals register_5, size_of_cell, NotFoundAround
+  Jump SearchForOperator
 
+SearchForOperator_Left:
   Swap <Left, register_5>, <Same, register_6>
-  Increment register_4
-  JumpIfEquals register_4, End, End
-  Jump Loop
+  Jump SearchForOperator_Next
 
-# Moves current cell to the direction specified with register_1, jumps into register_2 afterwards
-# Uses register_3
+SearchForOperator_Right:
+  Swap <Right, register_5>, <Same, register_6>
+  Jump SearchForOperator_Next
+
+SearchForOperator_Up:
+  Swap <Up, register_5>, <Same, register_6>
+  Jump SearchForOperator_Next
+
+SearchForOperator_Down:
+  Swap <Down, register_5>, <Same, register_6>
+  Jump SearchForOperator_Next
+
+SearchForOperator_Next:
+  Increment register_4
+  Increment register_6
+  JumpIfEquals register_4, End, Found
+  Jump Loop
+ 
+Found:
+  SetRandom register_1, 4
+  Set register_3, Space_For_Copy
+  Set register_2, End
+  Jump Move
+
+NotFoundAround:
+  SetRandom register_1, 4
+  Set register_2, End
+  Set register_3, 0
+  Jump Move
+
+# Copy can take more than 1 iteration, this function checks what's being copied before and sets register_4 with offset 
+# Returns index of first non-equal command to register_4
+# jumps to register_2 afterwards
+# uses register_1
+
+Get_Copy_Offset:
+  Set register_4, Space_For_Copy
+  Set register_1, 0
+Get_Copy_Offset_Loop:
+  JumpIfEquals register_1, Space_For_Copy, Get_Copy_Offset_End
+  JumpIfNotEquals <Same, register_1>, <Same, register_4>, Get_Copy_Offset_End
+  Increment register_4
+  Increment register_1
+  Jump Get_Copy_Offset_Loop
+
+Get_Copy_Offset_End:  
+  Jump <Same, register_2>
+
+# Moves content of current cell starting from register_3 position to the direction specified with register_1, jumps into register_2 afterwards
 Move:
-  Set register_3, size_of_cell
   Move_Loop:
     JumpIfEquals register_1, 0, Move_Swap_Left
     JumpIfEquals register_1, 1, Move_Swap_Right
@@ -152,8 +200,8 @@ Move:
       Swap <Down, register_3>, <Same, register_3>
       Jump Move_Next
   Move_Next:
-    Decrement register_3
-    JumpIfZero register_3, Move_End
+    Increment register_3
+    JumpIfEquals register_3, size_of_cell, Move_End
     Jump Move_Loop
   Move_End:
     Jump <Same, register_2>
@@ -162,8 +210,6 @@ End:
 Stop
 
 Space_For_Copy:
-
-Real_End:
 
 ```
 
