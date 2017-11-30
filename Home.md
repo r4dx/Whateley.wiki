@@ -229,7 +229,9 @@ Assumptions:
 1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
 1. Vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments
 
-Let's calculate each operator power
+So the power vocabulary size is 1,252 * 2<sup>86</sup> + 1,25 * 2<sup>66</sup> + 1,25 * 2<sup>65</sup> + 1,567 * 2<sup>35</sup> + 1,562 * 2<sup>24</sup> + 1,589 * 2<sup>15</sup> + 1,25 * 2<sup>13</sup> + 2<sup>10</sup> + 1,562 * 2<sup>6</sup> + 1,25 * 2<sup>4</sup> - 9. 
+
+See calculations for each operation below.
 
 ### Set _reg_, _arg_
 The overall power is Power(_reg_) * Power(_arg_)
