@@ -1,5 +1,3 @@
-
-
 # Abstract
 Whateley project's main aim is to define the minimum rules needed to create an environment in which self-replication is possible and once achieved is dominating. The major inspiration for this project is [Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis) theories such as [RNA world](https://en.wikipedia.org/wiki/RNA_world). What is minimal requirements for environment in order to create self-replicating mechanisms? Are self-replication and randomness the only key elements for starting natural selection?
 
@@ -40,7 +38,7 @@ Current limit is 10000 * size_of_cell.
 | Operator  | See below          | Can be cell content 
 
 ## Registers
-Data registers (or just registers) are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 5 for now.
+Data registers (or just registers) are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 10 for now.
 
 ## Operators
 | Operator                              | Description                                                                                        |
@@ -240,7 +238,12 @@ There are 3 possibilities for _arg_:
 1. reference
 thus Power(_arg_) = Power(long64) + Power(register) + Power(reference)
 
-Power(long64) = \mathcal 2^{63}-1
+Power(long64) = 2<sup>63</sup> - 1
+Power(register) = Number_Of_Registers = 10
+Power(reference) = Number_of_Directions * size_of_cell = 5 * 1024 = 5120
+Power(_arg_) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell
+
+and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290
 
 ### Decrement _reg_
 It's Number_of_registers.
