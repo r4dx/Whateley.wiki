@@ -54,6 +54,7 @@ Data registers (or just registers) are 64 bit variables that initializes with 0 
 | JumpIfEquals _arg1_, _arg2_, _addr_   | Passes control to _addr_'s command within the same cell if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
 | JumpIfNotEquals _arg1_, _arg2_, _addr_ | Passes control to _addr_'s command within the same cell if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed. |
 | SetRandom _reg_, _long64_ | Sets random number [0, _long64_) to _reg_ |
+| Stop | Stops the execution |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -225,7 +226,7 @@ Restricting how one cell affects others - ability to reference only nearest cell
 
 So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments.
 
-If we'll calculate vocabulary size it'll be 1,252 * 2<sup>86</sup> + 1,25 * 2<sup>66</sup> + 1,25 * 2<sup>65</sup> + 1,567 * 2<sup>35</sup> + 1,562 * 2<sup>24</sup> + 1,589 * 2<sup>15</sup> + 1,25 * 2<sup>13</sup> + 2<sup>10</sup> + 1,562 * 2<sup>6</sup> + 1,25 * 2<sup>4</sup> - 9. See calculations for each operation below.
+If we'll calculate vocabulary size it'll be 1,252 * 2<sup>86</sup> + 1,25 * 2<sup>66</sup> + 1,25 * 2<sup>65</sup> + 1,567 * 2<sup>35</sup> + 1,562 * 2<sup>24</sup> + 1,589 * 2<sup>15</sup> + 1,25 * 2<sup>13</sup> + 2<sup>10</sup> + 1,562 * 2<sup>6</sup> + 1,25 * 2<sup>4</sup> - 8. See calculations for each operation below.
 
 This number is comparable to number of atoms in universe<sup>[link](https://physics.stackexchange.com/questions/47941/dumbed-down-explanation-how-scientists-know-the-number-of-atoms-in-the-universe)</sup> (~10<sup>25</sup> vs 10<sup>79</sup>) and it our example this is actually number of types of atoms which is obviously not very reasonable. The main contributor to this huge number is every possible long64 as an argument.
 
@@ -264,6 +265,8 @@ It's + Power(_arg_) * Power(_arg_) * size_of_cell. However it doesn't make sense
 The same as previous
 ### SetRandom _reg_, _long64_
 It's Number_Of_Registers * Power(long64) = 10 * (2<sup>63</sup> - 1) = 1,25 * 2<sup>66</sup> - 9
+### Stop
+1
 
 ### Chance of spontaneous self-replication
 Assumptions:
