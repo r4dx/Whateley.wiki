@@ -225,7 +225,7 @@ One interesting analogy from real-life world - molecules affect mostly closest m
 
 Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
 
-## Chance of spontaneous self-replication creation
+## Chance of spontaneous self-replication
 
 # Links
 ## Biology
