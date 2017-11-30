@@ -234,15 +234,11 @@ This number is comparable to number of atoms in universe<sup>[link](https://phys
 The overall power is Power(_reg_) * Power(_arg_)
 Power of _reg_ is obviously Number_of_registers.
 There are 3 possibilities for _arg_:
-1. long64
-1. register
-1. reference
-thus Power(_arg_) = Power(long64) + Power(register) + Power(reference)
+1. Power(long64) = 2<sup>63</sup> - 1
+1. Power(register) = Number_Of_Registers = 10
+1. Power(reference) = Number_of_Directions * size_of_cell = 5 * 1024 = 5120
 
-Power(long64) = 2<sup>63</sup> - 1
-Power(register) = Number_Of_Registers = 10
-Power(reference) = Number_of_Directions * size_of_cell = 5 * 1024 = 5120
-Power(_arg_) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell = 2<sup>63</sup> + 5129
+thus Power(_arg_) = Power(long64) + Power(register) + Power(reference) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell = 2<sup>63</sup> + 5129
 
 and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290 = 1,25 * 2<sup>65</sup> + 1,589 * 2<sup>15</sup>
 
