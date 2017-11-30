@@ -265,7 +265,7 @@ It's + Power(_arg_) * Power(_arg_) * size_of_cell. However it doesn't make sense
 ### JumpIfNotEquals _arg1_, _arg2_, _addr_
 The same as previous
 ### SetRandom _reg_, _long64_
-It's Number_Of_Registers * Power(long64) = 10 * (2<sup>63</sup> - 1)
+It's Number_Of_Registers * Power(long64) = 10 * (2<sup>63</sup> - 1) = 1,25 * 2<sup>66</sup> - 9
 
 # Links
 ## Biology
