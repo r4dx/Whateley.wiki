@@ -248,17 +248,17 @@ Power(_arg_) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell = 2<s
 and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290
 
 ### Decrement _reg_
-It's Number_of_registers = 10.
+It's Number_of_registers = 10 = 1,25 * 2<sup>3</sup>
 ### Increment _reg_
-It's Number_of_registers = 10.
+The same as previous
 ### Add _reg1_, _reg2_
-It's Number_of_registers * Number_of_registers = 100
+It's Number_of_registers * Number_of_registers = 100 = 1,562 * 2<sup>6</sup>
 ### Swap _ref1_, _ref2_
 Power(reference) * Power(reference) = 5120<sup>2</sup> = 26 214 400 = 1,5625 * 2<sup>24</sup>
 ### Jump _addr_
-It's size_of_cell = 1024
+It's size_of_cell = 1024 = 2<sup>10</sup>
 ### JumpIfZero _reg_, _addr_
-It's Number_Of_Registers * size_of_cell = 10240
+It's Number_Of_Registers * size_of_cell = 10240 = 1,25 * 2<sup>13</sup>
 ### JumpIfEquals _arg1_, _arg2_, _addr_
 It's + Power(_arg_) * Power(_arg_) * size_of_cell. However it doesn't make sense to compare 2 numbers so let's assume that long64 is only possible for one _arg_ thus:
 (Power(register) + Power(reference)) * Power(_arg_) * size_of_cell = 1024 * (2<sup>63</sup> + 5129) * 5130 = 5 253 120 * (2<sup>63</sup> + 5129) = 1,252 * 2<sup>22</sup> * (2<sup>63</sup> + 5129) = 1,252 * 2<sup>85</sup> + 1,252 * 5129 * 2<sup>22</sup> = 1,252 * 2<sup>85</sup> + 1,5672 * 2<sup>34</sup>
