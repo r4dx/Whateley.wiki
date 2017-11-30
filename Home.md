@@ -240,7 +240,7 @@ There are 3 possibilities for _arg_:
 1. reference
 thus Power(_arg_) = Power(long64) + Power(register) + Power(reference)
 
-Power(long64) = 2^{63}-1
+Power(long64) = \mathcal 2^{63}-1
 
 ### Decrement _reg_
 It's Number_of_registers.
