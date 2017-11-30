@@ -245,7 +245,7 @@ Power(register) = Number_Of_Registers = 10
 Power(reference) = Number_of_Directions * size_of_cell = 5 * 1024 = 5120
 Power(_arg_) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell = 2<sup>63</sup> + 5129
 
-and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290
+and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290 = 1,25 * 2<sup>65</sup> + 1,589 * 2<sup>15</sup>
 
 ### Decrement _reg_
 It's Number_of_registers = 10 = 1,25 * 2<sup>3</sup>
