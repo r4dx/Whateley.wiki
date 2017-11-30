@@ -20,6 +20,7 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 
 ## Execution
 1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even when there are operators that swap operators with other cells.
+2. The table is cycled (aka "world is round") - e.g. if rightmost cell is being executed and tries to swap content with cell to the right, it swaps content with the leftmost cell in the same row. The same rule applies to all directions.
 
 ### Dealing with infinite loops
 There's limit on how many operators can be executed inside one cell. Execution is passed to next cell when this limit is reached.
@@ -47,8 +48,9 @@ Data registers (or just registers) are 64 bit variables that initializes with 0 
 | Stop                                  | Stops execution of current cell                                                                    |
 | Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, reference or int64. N.B. Content of memory item by the reference is copied in case reference has been passed.       |
 | Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
-| Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                       |
-| Swap _ref1_, _ref2_                   | Swaps content of 2 memory items. _ref1_ and _ref2_ can only be references                           |
+| Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                     |
+| Add _reg1_, _reg2_                    | Adds _reg1_ to _reg2_ and places result to _reg1_. _reg1_/_reg2_ are registers                                                     |
+| Swap _ref1_, _ref2_                   | Swaps content of 2 memory items. _ref1_ and _ref2_ can only be references. N.B. The table is cycled (aka "world is round") - e.g. if rightmost cell is being executed and tries to swap content with cell to the right, it swaps content with the leftmost cell in the same row. The same rule applies to all directions.                         |
 | Jump _addr_                           | Passes control to _addr_'s command within the same cell                                                        |
 | JumpIfZero _reg_, _addr_              | Passes control to _addr_'s command within the same cell if _reg_ is 0. _reg_ can only be register
 | JumpIfEquals _arg1_, _arg2_, _addr_   | Passes control to _addr_'s command within the same cell if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
@@ -102,6 +104,69 @@ End:
 Stop
 ```
 
+Here's one of possible self-replicating algorithms
+```
+Set register_4, 0 # from
+Set register_6, Space_For_Copy # to
+
+Jump Search_for_copy_offset # Copy can take more than 1 iteration, this function checks what's being copied before and sets register_4 with offset 
+
+Set register_6, Space_For_Copy # to
+Increment register_6, register_4
+
+Loop:
+  Set register_5, 0
+
+SearchForOperator:
+  Increment register_5
+  JumpIfEquals register_5, size_of_cell, End
+  JumpIfNotEquals <Left, register_5>, <Same, register_4>, SearchForOperator
+  JumpIfNotEquals <Left, register_5>, <Same, register_4>, SearchForOperator
+
+  Swap <Left, register_5>, <Same, register_6>
+  Increment register_4
+  JumpIfEquals register_4, End, End
+  Jump Loop
+
+# Moves current cell to the direction specified with register_1, jumps into register_2 afterwards
+# Uses register_3
+Move:
+  Set register_3, size_of_cell
+  Move_Loop:
+    JumpIfEquals register_1, 0, Move_Swap_Left
+    JumpIfEquals register_1, 1, Move_Swap_Right
+    JumpIfEquals register_1, 2, Move_Swap_Up
+    JumpIfEquals register_1, 3, Move_Swap_Down
+    Jump Move_End
+
+    Move_Swap_Left:
+      Swap <Left, register_3>, <Same, register_3>
+      Jump Move_Next
+    Move_Swap_Right:
+      Swap <Right, register_3>, <Same, register_3>
+      Jump Move_Next    
+    Move_Swap_Up:
+      Swap <Up, register_3>, <Same, register_3>
+      Jump Move_Next
+    Move_Swap_Down:
+      Swap <Down, register_3>, <Same, register_3>
+      Jump Move_Next
+  Move_Next:
+    Decrement register_3
+    JumpIfZero register_3, Move_End
+    Jump Move_Loop
+  Move_End:
+    Jump <Same, register_2>
+
+End:
+Stop
+
+Space_For_Copy:
+
+Real_End:
+
+```
+
 ## Considerations on vocabulary size
 1. Let's assume that word is operator with specific arguments. "Swap <Same, 1>, <Up, 1>" is one word and "Swap <Same, 1>, <Same, 2>" is another
 1. Vocabulary is set of all possible words in that case
@@ -113,6 +178,8 @@ Stop
 One interesting analogy from real-life world - molecules affect mostly closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication would be less possible as any molecule will be disrupted by any random molecule (better/any proof?)
 
 Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
+
+## Chance of spontaneous self-replication creation
 
 # Links
 ## Biology
