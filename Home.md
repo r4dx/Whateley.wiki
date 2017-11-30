@@ -227,8 +227,10 @@ Restricting how one cell affects others - ability to reference only nearest cell
 Assumptions:
 1. 59 commands are required to implement self-replication in eeagl (see example above).
 1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
-1. Vocabulary size is sum of word power of each operator - operator word power is amount of all possible combinations of operator and its arguments
+1. Vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments
+
 Let's calculate each operator power
+
 ### Set _reg_, _arg_
 The overall power is Power(_reg_) * Power(_arg_)
 Power of _reg_ is obviously Number_of_registers.
@@ -241,21 +243,29 @@ thus Power(_arg_) = Power(long64) + Power(register) + Power(reference)
 Power(long64) = 2<sup>63</sup> - 1
 Power(register) = Number_Of_Registers = 10
 Power(reference) = Number_of_Directions * size_of_cell = 5 * 1024 = 5120
-Power(_arg_) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell
+Power(_arg_) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell = 2<sup>63</sup> + 5129
 
 and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290
 
 ### Decrement _reg_
-It's Number_of_registers.
+It's Number_of_registers = 10.
 ### Increment _reg_
-It's Number_of_registers.
+It's Number_of_registers = 10.
 ### Add _reg1_, _reg2_
+It's Number_of_registers * Number_of_registers = 100
 ### Swap _ref1_, _ref2_
+Power(reference) * Power(reference) = 5120<sup>2</sup> = 26 214 400 = 1,5625 * 2<sup>24</sup>
 ### Jump _addr_
+It's size_of_cell = 1024
 ### JumpIfZero _reg_, _addr_
+It's Number_Of_Registers * size_of_cell = 10240
 ### JumpIfEquals _arg1_, _arg2_, _addr_
+It's + Power(_arg_) * Power(_arg_) * size_of_cell. However it doesn't make sense to compare 2 numbers so let's assume that long64 is only possible for one _arg_ thus:
+(Power(register) + Power(reference)) * Power(_arg_) * size_of_cell = 1024 * (2<sup>63</sup> + 5129) * 5130 = 5 253 120 * (2<sup>63</sup> + 5129) = 1,252 * 2<sup>22</sup> * (2<sup>63</sup> + 5129) = 1,252 * 2<sup>85</sup> + 1,252 * 5129 * 2<sup>22</sup> = 1,252 * 2<sup>85</sup> + 1,5672 * 2<sup>34</sup>
 ### JumpIfNotEquals _arg1_, _arg2_, _addr_
+The same as previous
 ### SetRandom _reg_, _long64_
+It's Number_Of_Registers * Power(long64) = 10 * (2<sup>63</sup> - 1)
 
 # Links
 ## Biology
