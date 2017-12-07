@@ -245,6 +245,8 @@ Let's calculate complexity for this function. First of all let's assume that Num
 
 O(Vocabulary_size) = size_of_cell<sup>2</sup> * (Power(Number) + size_of_cell) + Power(Number) + size_of_cell<sup>2</sup> + size_of_cell
 
+So vocabulary_size depends lineary on Power(Number) and with power of 3 on size_of_cell.
+
 ***
 **Explanations on how to calculate power of JumpIfEquals**
 ```
