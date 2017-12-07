@@ -227,8 +227,23 @@ Restricting how one cell affects others - ability to reference only nearest cell
 So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments. See docs/vocabulary_size.xlsx for calculations on vocabulary sizes with different parameters. 
 
 Basically here's the formula for vocabulary size:
-Vocabulary_size = Power(Set) + Power(Decrement) + Power(Increment) + Power(Add) + Power(Swap) + Power(Jump) + Power(JumpIfZero) + Power(JumpIfEquals) + Power(JumpIfNotEquals) + Power(SetRandom) + Power(Stop) = Number_of_Registers * Power(Arg) + 2 *Number_of_Registers + Number_of_Registers<sup>2</sup> + Power_reference<sup>2</sup> + size_of_cell + Number_of_Registers * size_of_cell + 2 * (Number_of_Registers + Power_reference) * Power(Arg) * size_of_cell + Number_of_Registers * Power(Number) + 1
+Vocabulary_size = Power(Set) + Power(Decrement) + Power(Increment) + Power(Add) + Power(Swap) + Power(Jump) + Power(JumpIfZero) + Power(JumpIfEquals) + Power(JumpIfNotEquals) + Power(SetRandom) + Power(Stop)
 
+
+Vocabulary_size = Number_of_Registers * Power(Arg) + 2 *Number_of_Registers + Number_of_Registers<sup>2</sup> + Power_reference<sup>2</sup> + size_of_cell + Number_of_Registers * size_of_cell + 2 * (Number_of_Registers + Power_reference) * Power(Arg) * size_of_cell + Number_of_Registers * Power(Number) + 1
+
+Assume
+Power(arg) = Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell
+and
+Power(reference) = Number_of_Directions * size_of_cell
+
+thus
+
+Vocabulary_size = Number_of_Registers * (Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell) + 2 *Number_of_Registers + Number_of_Registers<sup>2</sup> + (Number_of_Directions * size_of_cell)<sup>2</sup> + size_of_cell + Number_of_Registers * size_of_cell + 2 * (Number_of_Registers + Number_of_Directions * size_of_cell) * (Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell) * size_of_cell + Number_of_Registers * Power(Number) + 1
+
+Let's calculate complexity for this function. First of all let's assume that Number_of_Directions and Number_of_registers are constants.
+
+O(Vocabulary_size) = size_of_cell<sup>2</sup> * (Power(Number) + size_of_cell) + Power(Number) + size_of_cell<sup>2</sup> + size_of_cell
 
 ***
 **Explanations on how to calculate power of JumpIfEquals**
