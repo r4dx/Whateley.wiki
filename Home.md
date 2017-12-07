@@ -224,45 +224,43 @@ One interesting analogy from real-life world - molecules affect mostly closest m
 
 Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
 
-So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments.
+So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments. See docs/vocabulary_size.xlsx for calculations on vocabulary sizes with different parameters. 
 
-If we'll calculate vocabulary size it'll be 1,252 * 2<sup>86</sup> + 1,25 * 2<sup>66</sup> + 1,25 * 2<sup>65</sup> + 1,567 * 2<sup>35</sup> + 1,562 * 2<sup>24</sup> + 1,589 * 2<sup>15</sup> + 1,25 * 2<sup>13</sup> + 2<sup>10</sup> + 1,562 * 2<sup>6</sup> + 1,25 * 2<sup>4</sup> - 8. See calculations for each operation below.
+Basically here's the formula for vocabulary size:
+Vocabulary_size = Power(Set) + Power(Decrement) + Power(Increment) + Power(Add) + Power(Swap) + Power(Jump) + Power(JumpIfZero) + Power(JumpIfEquals) + Power(JumpIfNotEquals) + Power(SetRandom) + Power(Stop) = Number_of_Registers * Power(Arg) + 2 *Number_of_Registers + Number_of_Registers<sup>2</sup> + Power_reference<sup>2</sup> + size_of_cell + Number_of_Registers * size_of_cell + 2 * (Number_of_Registers + Power_reference) * Power(Arg) * size_of_cell + Number_of_Registers * Power(Number) + 1
 
-This number is comparable to number of atoms in universe<sup>[link](https://physics.stackexchange.com/questions/47941/dumbed-down-explanation-how-scientists-know-the-number-of-atoms-in-the-universe)</sup> (~10<sup>25</sup> vs 10<sup>79</sup>) and in our example this is actually number of types of atoms which is obviously not very reasonable. The main contributor to this huge number is every possible long64 as an argument - we could address the problem is we limit this number.
 
-### Set _reg_, _arg_
-The overall power is Power(_reg_) * Power(_arg_)
-Power of _reg_ is obviously Number_of_registers.
-There are 3 possibilities for _arg_:
-1. Power(long64) = 2<sup>63</sup> - 1
-1. Power(register) = Number_Of_Registers = 10
-1. Power(reference) = Number_of_Directions * size_of_cell = 5 * 1024 = 5120
+***
+**Explanations on how to calculate power of JumpIfEquals**
+JumpIfEquals takes 3 arguments:
+1. 2 arguments each can be number, reference or register
+2. One address to jump to within the same cell
 
-thus Power(_arg_) = Power(long64) + Power(register) + Power(reference) = 2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell = 2<sup>63</sup> + 5129
+It's required to multiply all possible variations of each argument in order to calculate all possible scenarios of calling JumpIfEquals:
+Power(JumpIfEquals) = Power(arg) * Power(arg) * Power(address_within_the_same_cell) = Power(arg) * Power(arg) * size_of_cell
 
-and Power(Set) = Number_Of_Registers * (2<sup>63</sup> - 1 + Number_Of_Registers + 5 * size_of_cell) = 10 * (2<sup>63</sup> - 1 + 10 + 5120) = 1,25 * 2<sup>3</sup> * 2<sup>63</sup> + 51290 = 1,25 * 2<sup>65</sup> + 51290 = 1,25 * 2<sup>65</sup> + 1,589 * 2<sup>15</sup>
+Power(arg) = Power(Number) + Number_of_registers + Power(reference)
+and
+Power(reference) = Number_of_Directions * size_of_cell
+thus
+Power(arg) = Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell
 
-### Decrement _reg_
-It's Number_of_registers = 10 = 1,25 * 2<sup>3</sup>
-### Increment _reg_
-The same as previous
-### Add _reg1_, _reg2_
-It's Number_of_registers * Number_of_registers = 100 = 1,562 * 2<sup>6</sup>
-### Swap _ref1_, _ref2_
-Power(reference) * Power(reference) = 5120<sup>2</sup> = 26 214 400 = 1,5625 * 2<sup>24</sup>
-### Jump _addr_
-It's size_of_cell = 1024 = 2<sup>10</sup>
-### JumpIfZero _reg_, _addr_
-It's Number_Of_Registers * size_of_cell = 10240 = 1,25 * 2<sup>13</sup>
-### JumpIfEquals _arg1_, _arg2_, _addr_
-It's + Power(_arg_) * Power(_arg_) * size_of_cell. However it doesn't make sense to compare 2 numbers so let's assume that long64 is only possible for one _arg_ thus:
-(Power(register) + Power(reference)) * Power(_arg_) * size_of_cell = 1024 * (2<sup>63</sup> + 5129) * 5130 = 5 253 120 * (2<sup>63</sup> + 5129) = 1,252 * 2<sup>22</sup> * (2<sup>63</sup> + 5129) = 1,252 * 2<sup>85</sup> + 1,252 * 5129 * 2<sup>22</sup> = 1,252 * 2<sup>85</sup> + 1,5672 * 2<sup>34</sup>
-### JumpIfNotEquals _arg1_, _arg2_, _addr_
-The same as previous
-### SetRandom _reg_, _long64_
-It's Number_Of_Registers * Power(long64) = 10 * (2<sup>63</sup> - 1) = 1,25 * 2<sup>66</sup> - 9
-### Stop
-1
+On the other hand it doesn't make sense to compare 2 constants here so we can exclude Power(number) from one of arguments:
+Power(JumpIfEquals) = (Number_of_Registers + Power(reference)) * Power(arg) * size_of_cell
+
+Let's consider example:
+size_of_cell = 100 # there can only be 100 commands within 1 cell
+Number_of_registers = 10 # register1..register10
+Number_of_Directions = 5 # Left, Right, Up, Down, Self
+and we allow 8-bit numbers only # 256 possible values
+thus
+Power(Number) = 256
+Power(reference) = Number_of_Directions * size_of_cell = 500
+Power(arg) = Power(Number) + Number_of_registers + Power(reference) = 256 + 10 + 500 = 766
+
+Power(JumpIfEquals) = (Number_of_Registers + Power(reference)) * Power(arg) * size_of_cell = (10 + 500) * 766 * 100 = 39 066 000 possible variants
+
+***
 
 ### Chance of spontaneous self-replication
 Assumptions:
