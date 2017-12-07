@@ -231,7 +231,9 @@ Vocabulary_size = Power(Set) + Power(Decrement) + Power(Increment) + Power(Add) 
 
 
 ***
+```
 **Explanations on how to calculate power of JumpIfEquals**
+
 JumpIfEquals takes 3 arguments:
 1. 2 arguments each can be number, reference or register
 2. One address to jump to within the same cell
@@ -259,7 +261,7 @@ Power(reference) = Number_of_Directions * size_of_cell = 500
 Power(arg) = Power(Number) + Number_of_registers + Power(reference) = 256 + 10 + 500 = 766
 
 Power(JumpIfEquals) = (Number_of_Registers + Power(reference)) * Power(arg) * size_of_cell = (10 + 500) * 766 * 100 = 39 066 000 possible variants
-
+```
 ***
 
 ### Chance of spontaneous self-replication
