@@ -231,9 +231,8 @@ Vocabulary_size = Power(Set) + Power(Decrement) + Power(Increment) + Power(Add) 
 
 
 ***
-```
 **Explanations on how to calculate power of JumpIfEquals**
-
+```
 JumpIfEquals takes 3 arguments:
 1. 2 arguments each can be number, reference or register
 2. One address to jump to within the same cell
