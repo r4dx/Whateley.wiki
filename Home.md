@@ -243,7 +243,7 @@ Vocabulary_size = Number_of_Registers * (Power(Number) + Number_of_registers + N
 
 Let's calculate complexity for this function. First of all let's assume that Number_of_Directions and Number_of_registers are constants.
 
-O(Vocabulary_size) = size_of_cell<sup>2</sup> * (Power(Number) + size_of_cell) + Power(Number) + size_of_cell<sup>2</sup> + size_of_cell
+O(Vocabulary_size) = size_of_cell<sup>2</sup> * (Power(Number) + size_of_cell) + Power(Number) + size_of_cell<sup>2</sup> + size_of_cell = size_of_cell<sup>3</sup> + size_of_cell<sup>2</sup> * Power(Number)
 
 So vocabulary_size depends lineary on Power(Number) and with power of 3 on size_of_cell.
 
