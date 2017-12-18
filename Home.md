@@ -231,12 +231,10 @@ Power(JumpIfEquals) = (Number_of_Registers + Power(reference)) * Power(arg) * si
 
 ### Chance of generating self-replication cell
 Assumptions:
-1. 59 commands are required to implement self-replication in eeagl (see example above) - .
+1. 49 commands are required to implement self-replication in eeagl (see example above).
 1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
 
-Probability = (59 &frasl; vocabulary_size)<sup>59</sup>
-
-### 
+Probability = (1 &frasl; vocabulary_size)<sup>49</sup>
 
 # Links
 ## Biology
