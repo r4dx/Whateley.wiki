@@ -90,6 +90,10 @@ Loop:
   Set register_5, 0
 
 SearchForOperator:
+
+# SwapAndJumpIfEquals <Left, register_5> /*compare this */, <Same, register_1> /* with this */, <Same, register_4> /* swap with this if equals */, SearchForOperator_Next /* and Jump here if equals */
+# This will save 8 operators
+# Power() = 50 * 50 * 50 * cell_size = 12 500 000
   JumpIfEquals <Left, register_5>, <Same, register_1>, SearchForOperator_Left
   JumpIfEquals <Right, register_5>, <Same, register_1>, SearchForOperator_Right
   JumpIfEquals <Up, register_5>, <Same, register_1>, SearchForOperator_Up
@@ -133,6 +137,10 @@ NotFoundAround:
 # Moves content of current cell starting from register_3 position to the direction specified with register_1, jumps into register_2 afterwards
 Move:
   Move_Loop:
+# SwapAndJumpIfEquals register_1 /* compare this */, 0 /* to this */, <Left, register_3> /* if equals swap this */, <Same, register_3> /* with this */, Move_Next /* and jump here if equals */
+# Power() = 10 * cell_size * 50 * 50 * cell_size = 250 000 000
+# This will save 8 operators as well
+
     JumpIfEquals register_1, 0, Move_Swap_Left
     JumpIfEquals register_1, 1, Move_Swap_Right
     JumpIfEquals register_1, 2, Move_Swap_Up
