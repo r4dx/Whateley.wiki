@@ -140,6 +140,10 @@ Move:
 # SwapAndJumpIfEquals register_1 /* compare this */, 0 /* to this */, <Left, register_3> /* if equals swap this */, <Same, register_3> /* with this */, Move_Next /* and jump here if equals */
 # Power() = 10 * cell_size * 50 * 50 * cell_size = 250 000 000
 # This will save 8 operators as well
+# Much better approach - new register - direction_register_1 + new command SetRandomDirection direction_register_1
+# And new form of reference which takes direction_register_1
+# - 12 operators
+
 
     JumpIfEquals register_1, 0, Move_Swap_Left
     JumpIfEquals register_1, 1, Move_Swap_Right
