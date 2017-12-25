@@ -11,13 +11,18 @@ Let's also assume that each operation is undivided, can't be just copied or over
 
 Another thing seems required for natural selection is place for randomness - it'll be one and only one self-replication molecule in the end with all it's flaws if not for randomness.
 
+One interesting thing to consider is how one cell can affect others - here's the analogy from real-life world - molecules affect mostly closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication would be less possible as any molecule will be disrupted by any random molecule (better/any proof?)
+
+Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
+
+
 # Language
 
 ## Overview
 Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative language with limited set of operators, with memory model where memory item cannot be overridden, only swapped with another item. It's executed inside virtual machine with the same name.
 
 ## Execution
-1. Once interpreter starts executing cell, it freezes the content of cell in its interpreter's internal memory so the content of the cell will be executed in the same state as it was in the beginning even when there are operators that swap operators with other cells.
+1. Once interpreter starts executing cell, it freezes the content of cell in its internal memory so the content of the cell will be executed in the same state as it was in the beginning even when there are operators that swap operators with other cells.
 2. The table is cycled (aka "world is round") - e.g. if rightmost cell is being executed and tries to swap content with cell to the right, it swaps content with the leftmost cell in the same row. The same rule applies to all directions.
 
 ### Dealing with infinite loops
@@ -32,29 +37,27 @@ Current limit is 10000 * size_of_cell.
 ## Data types
 | Name      | Description          | Restrictions                           |
 |-----------|----------------------|----------------------------------------|
-| Long      | 64 bits              | Can be cell content, operator argument |
-| Direction | <Up/Down/Left/Right/Same> - N.B. It doesn't convert to Long | Can be only part of Reference |
-| Reference | <Direction, RegOrLong> is the only syntax to pass reference and is automatically dereferenced in the process. RegOrLong can be Long (int64 constant) or register. | Can be cell content, operator argument |
-| Operator  | See below          | Can be cell content 
+| Number    | [0; size_of_cell]    |  |
+| Direction | <Up/Down/Left/Right/Same> | Can be part of Reference or stored in direction register |
+| Reference | <Direction, Register> is the only syntax to pass reference and is automatically dereferenced in the process. Direction is direction or direction register. |  |
+| Operator  | See below          | |
 
 ## Registers
-Data registers (or just registers) are 64 bit variables that initializes with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 10 for now.
+Data registers (or just registers) are Number variables that initialize with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 4 for now.
+
+Direction registers are registers that contain direction and initialize with "Same" value.There is only 1 direction register right now - direction_register_1.
 
 ## Operators
-| Operator                              | Description                                                                                        |
-|---------------------------------------|----------------------------------------------------------------------------------------------------|
-| Stop                                  | Stops execution of current cell                                                                    |
-| Set _reg_, _arg_                      | Sets value of _reg_ to _arg_. _reg_ can be register, _arg_ can be register, reference or int64. N.B. Content of memory item by the reference is copied in case reference has been passed.       |
-| Decrement _reg_                       | Decrements value in _reg_. _reg_ is register                                                       |
-| Increment _reg_                       | Increments value in _reg_. _reg_ is register                                                     |
-| Add _reg1_, _reg2_                    | Adds _reg1_ to _reg2_ and places result to _reg1_. _reg1_/_reg2_ are registers                                                     |
-| Swap _ref1_, _ref2_                   | Swaps content of 2 memory items. _ref1_ and _ref2_ can only be references. N.B. The table is cycled (aka "world is round") - e.g. if rightmost cell is being executed and tries to swap content with cell to the right, it swaps content with the leftmost cell in the same row. The same rule applies to all directions.                         |
-| Jump _addr_                           | Passes control to _addr_'s command within the same cell                                                        |
-| JumpIfZero _reg_, _addr_              | Passes control to _addr_'s command within the same cell if _reg_ is 0. _reg_ can only be register
-| JumpIfEquals _arg1_, _arg2_, _addr_   | Passes control to _addr_'s command within the same cell if _arg1_ equals _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed.       |
-| JumpIfNotEquals _arg1_, _arg2_, _addr_ | Passes control to _addr_'s command within the same cell if _arg1_  differ from _arg2_. _arg1_ and _arg2_ can be reference, register or int64. N.B. Content of memory item by the reference is used in case reference has been passed. |
-| SetRandom _reg_, _long64_ | Sets random number [0, _long64_) to _reg_ |
+| Operator         | Description                                        |
+|------------------|----------------------------------------------------|
 | Stop | Stops the execution |
+| Set _register_, _number_ | Sets _register_'s with _number_ value |
+| Increment _register_ | Increments _register_'s value |
+| JumpIfEquals _reference1_, _reference2_, _cell_address_ | Jumps to _cell_address_ (offset within cell size)  if operator by _reference1_ equals operator by reference _reference2_ |
+| JumpIfEquals _register_, _number_, _cell_address_ | Jumps to _cell_address_ (offset within cell size)  if _register_ equals _number_ |
+| JumpIfEquals _cell_address_ | Jumps to _cell_address_ (offset within cell size) |
+| SetRandomDirection _direction_register_ | Sets _direction_register_ to random value excluding Same |
+| SwapIfEquals _reference1_, _reference2_, _reference3_ | Swaps content of _reference1_ with content of _reference3_ if operator by _reference1_ equals to operator by _reference2_ |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -129,79 +132,59 @@ Space_For_Copy:
 ```
 
 ## Considerations on vocabulary size
-1. Let's assume that word is operator with specific arguments. "Swap <Same, 1>, <Up, 1>" is one word and "Swap <Same, 1>, <Same, 2>" is another
+1. Let's assume that word is operator with specific arguments. "Set register_1, 1" is one word and "Set register_1, 2" is another
 1. Vocabulary is set of all possible words in that case
 
-1. Chance to meet self-replicating cell - All_possible_self_replication_algorithms / All_possible_algorithms
-1. The bigger vocabulary the bigger All_possible_algorithms is
-1. All_possible_self_replication_algorithms grows as well on the other hand but not as fast (proof?)
-
-One interesting analogy from real-life world - molecules affect mostly closest molecules - force lowers with distance - if any molecule could affect any other molecule in universe with the same force self-replication would be less possible as any molecule will be disrupted by any random molecule (better/any proof?)
-
-Restricting how one cell affects others - ability to reference only nearest cells - is the way to follow the analogy and express similar mechanisms in eeagl.
-
-So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments. See docs/vocabulary_size.xlsx for calculations on vocabulary sizes with different parameters. 
+So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments. See docs/probabilities.xlsx for calculations on vocabulary sizes with different parameters. 
 
 Basically here's the formula for vocabulary size:
-Vocabulary_size = Power(Set) + Power(Decrement) + Power(Increment) + Power(Add) + Power(Swap) + Power(Jump) + Power(JumpIfZero) + Power(JumpIfEquals) + Power(JumpIfNotEquals) + Power(SetRandom) + Power(Stop)
+Vocabulary_size = Power(Set) + Power(Increment) + Power(JumpIfEquals_reg) + Power(JumpIfEquals_ref) + Power(Jump) + Power(SetRandomDirection) + Power(SwapIfEquals) + Power(Stop)
 
-
-Vocabulary_size = Number_of_Registers * Power(Arg) + 2 *Number_of_Registers + Number_of_Registers<sup>2</sup> + Power_reference<sup>2</sup> + size_of_cell + Number_of_Registers * size_of_cell + 2 * (Number_of_Registers + Power_reference) * Power(Arg) * size_of_cell + Number_of_Registers * Power(Number) + 1
+Vocabulary_size = Number_of_Registers * Power(Number) + Number_of_Registers + Number_of_Registers * Power(Number) * size_of_cell + Power_reference<sup>2</sup> * size_of_cell + size_of_cell + 1 + Power_reference<sup>3</sup> + 1
 
 Assume
-Power(arg) = Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell
-and
-Power(reference) = Number_of_Directions * size_of_cell
+Power_reference = (Number_of_Directions + Number_of_Direction_registers) * Number_of_Registers = 6 * Number_of_Registers
+
+N.B. We've assume (Number_of_Directions + Number_of_Direction_registers) is constant and is 6 as there are predefined number of direction in 2d table and Number_of_Direction_registers is assumed minimal and 1.
 
 thus
 
-Vocabulary_size = Number_of_Registers * (Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell) + 2 *Number_of_Registers + Number_of_Registers<sup>2</sup> + (Number_of_Directions * size_of_cell)<sup>2</sup> + size_of_cell + Number_of_Registers * size_of_cell + 2 * (Number_of_Registers + Number_of_Directions * size_of_cell) * (Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell) * size_of_cell + Number_of_Registers * Power(Number) + 1
+Vocabulary_size = 216 * Number_of_Registers<sup>3</sup> + 36 * size_of_cell * Number_of_Registers<sup>2</sup> + Number_of_Registers * Power(Number) * size_of_cell + Number_of_Registers * Power(Number) + size_of_cell + Number_of_Registers + 2
 
-Let's calculate complexity for this function. First of all let's assume that Number_of_Directions and Number_of_registers are constants.
+O(Vocabulary_size) = Number_of_Registers<sup>3</sup> + size_of_cell * Number_of_Registers<sup>2</sup> + Number_of_Registers * Power(Number)
 
-O(Vocabulary_size) = size_of_cell<sup>2</sup> * (Power(Number) + size_of_cell) + Power(Number) + size_of_cell<sup>2</sup> + size_of_cell = size_of_cell<sup>3</sup> + size_of_cell<sup>2</sup> * Power(Number)
-
-So vocabulary_size depends lineary on Power(Number) and with power of 3 on size_of_cell.
+So vocabulary_size is very dependent on Number_of_Registers.
 
 ***
-**Explanations on how to calculate power of JumpIfEquals**
+**Explanations on how to calculate power of JumpIfEquals_ref**
 ```
 JumpIfEquals takes 3 arguments:
-1. 2 arguments each can be number, reference or register
-2. One address to jump to within the same cell
+1. reference to comparable operator
+2. reference to operator to compare to
+2. cell_addr
 
-It's required to multiply all possible variations of each argument in order to calculate all possible scenarios of calling JumpIfEquals:
-Power(JumpIfEquals) = Power(arg) * Power(arg) * Power(address_within_the_same_cell) = Power(arg) * Power(arg) * size_of_cell
+It's required to multiply all possible variations of each argument in order to calculate all possible scenarios of calling JumpIfEquals with reference arguments:
+Power(JumpIfEquals_ref) = Power(Reference) * Power(Reference) * size_of_cell
+Power_reference = (Number_of_Directions + Number_of_Direction_registers) * Number_of_Registers
 
-Power(arg) = Power(Number) + Number_of_registers + Power(reference)
-and
-Power(reference) = Number_of_Directions * size_of_cell
-thus
-Power(arg) = Power(Number) + Number_of_registers + Number_of_Directions * size_of_cell
-
-On the other hand it doesn't make sense to compare 2 constants here so we can exclude Power(number) from one of arguments:
-Power(JumpIfEquals) = (Number_of_Registers + Power(reference)) * Power(arg) * size_of_cell
 
 Let's consider example:
 size_of_cell = 100 # there can only be 100 commands within 1 cell
 Number_of_registers = 10 # register1..register10
-Number_of_Directions = 5 # Left, Right, Up, Down, Self
-and we allow 8-bit numbers only # 256 possible values
-thus
-Power(Number) = 256
-Power(reference) = Number_of_Directions * size_of_cell = 500
-Power(arg) = Power(Number) + Number_of_registers + Power(reference) = 256 + 10 + 500 = 766
+Number_of_Directions = 5 # Left, Right, Up, Down, Same
+Number_of_Direction_registers = 1
 
-Power(JumpIfEquals) = (Number_of_Registers + Power(reference)) * Power(arg) * size_of_cell = (10 + 500) * 766 * 100 = 39 066 000 possible variants
+thus
+Power(reference) = (Number_of_Directions + Number_of_Direction_registers) * Number_of_Registers = 600
+
+Power(JumpIfEquals_ref) = 600 * 600 * 100 = 36 000 000 possible variants of how you can call JumpIfEquals_ref
 ```
+See probabilities.xlsx for more formulas.
 ***
 
 ### Chance of generating self-replication cell
-Assumptions:
-1. 49 commands are required to implement self-replication in eeagl (see example above).
-1. We're only calculating chance to be randomly generated from scratch here, not constructed in the process
-
-Probability = (1 &frasl; vocabulary_size)<sup>49</sup>
+Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
+The probability is very dependent on number of commands required to implement self-replication.
 
 # Links
 ## Biology
