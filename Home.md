@@ -72,8 +72,10 @@ Here's one of possible self-replicating algorithms:
 ```
 # Copy can take more than 1 iteration, Get_Copy_Offset checks what's being copied before and sets register_4 with offset of where to copy new findings and register_1 with offset of command we currently search.
 Get_Copy_Offset:
-  Set register_4, Space_For_Copy - 1
-  Set register_1, -1
+  Set register_4, Space_For_Copy
+  Set register_1, 0
+  JumpIfEquals <Same, register_1>, <Same, register_4>, Get_Copy_Offset_Loop
+  Jump Start
 
 Get_Copy_Offset_Loop:
   Increment register_4
