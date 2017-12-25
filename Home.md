@@ -190,6 +190,7 @@ The probability is very dependent on number of commands required to implement se
 ## Biology
 1. [RNA world](https://en.wikipedia.org/wiki/RNA_world)
 1. [Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis)
+1. [Calculating The Odds That Life Could Begin By Chance](http://www.science20.com/stars_planets_life/calculating_odds_life_could_begin_chance)
 
 ## Self-replication
 1. [John Von Neumann Theory of Self-replicating Automata](http://cba.mit.edu/events/03.11.ASE/docs/VonNeumann.pdf)
