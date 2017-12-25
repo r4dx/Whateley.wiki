@@ -43,7 +43,7 @@ Current limit is 10000 * size_of_cell.
 | Operator  | See below          | |
 
 ## Registers
-Data registers (or just registers) are Number variables that initialize with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 4 for now.
+Data registers (or just registers) are Number variables that initialize with 0 before each cell execution start and remain intact in the process of execution. There are Number_of_Registers registers to work as temporary variables: register_1 to register_N. Number_of_Registers is 3 for now.
 
 Direction registers are registers that contain direction and initialize with "Same" value.There is only 1 direction register right now - direction_register_1.
 
@@ -73,23 +73,23 @@ Nonetheless let's consider some examples on how to implement self-replication in
 
 Here's one of possible self-replicating algorithms:
 ```
-# Copy can take more than 1 iteration, Get_Copy_Offset checks what's being copied before and sets register_4 with offset of where to copy new findings and register_1 with offset of command we currently search.
+# Copy can take more than 1 iteration, Get_Copy_Offset checks what's being copied before and sets register_3 with offset of where to copy new findings and register_1 with offset of command we currently search.
 Get_Copy_Offset:
-  Set register_4, Space_For_Copy
+  Set register_3, Space_For_Copy
   Set register_1, 0
-  JumpIfEquals <Same, register_1>, <Same, register_4>, Get_Copy_Offset_Loop
+  JumpIfEquals <Same, register_1>, <Same, register_3>, Get_Copy_Offset_Loop
   Jump Start
 
 Get_Copy_Offset_Loop:
-  Increment register_4
+  Increment register_3
   Increment register_1
   JumpIfEquals register_1, Space_For_Copy, Found
-  JumpIfEquals <Same, register_1>, <Same, register_4>, Get_Copy_Offset_Loop
+  JumpIfEquals <Same, register_1>, <Same, register_3>, Get_Copy_Offset_Loop
 
 Start:
 # register_1 - index of command we search for
-# register_4 - index of where we put command if we've found it
 # register_2 - index of command we check in other cells
+# register_3 - index of where we put command if we've found it
 # direction_register_1 - random direction excluding Same
 
 Loop:
@@ -97,7 +97,7 @@ Loop:
   SetRandomDirection direction_register_1
 
 SearchForOperator:
-  SwapIfEquals <direction_register_1, register_2>, <Same, register_1>, <Same, register_4>
+  SwapIfEquals <direction_register_1, register_2>, <Same, register_1>, <Same, register_3>
   JumpIfEquals <direction_register_1, register_2>, <Same, register_1>, SearchForOperator_Next
 
   Increment register_2
@@ -105,7 +105,7 @@ SearchForOperator:
   Jump SearchForOperator
 
 SearchForOperator_Next:
-  Increment register_4
+  Increment register_3
   Increment register_1
   JumpIfEquals register_1, SpaceForCopy, Found
   Jump Loop
@@ -118,7 +118,7 @@ NotFoundAround:
   Set register_3, 0
   Jump Move
 
-# Moves content of current cell starting from register_3 position to the direction specified with register_1, jumps into register_2 afterwards
+# Moves content of current cell starting from register_3 position to the direction specified with register_1
 Move:
   Move_Loop:
     Swap <direction_register_1, register_3>, <Same, register_3>
