@@ -88,35 +88,15 @@ Start:
 
 Loop:
   Set register_5, 0
+  SetRandomDirection direction_register_1
 
 SearchForOperator:
+  SwapIfEquals <direction_register_1, register_5>, <Same, register_1>, <Same, register_4>
+  JumpIfEquals <direction_register_1, register_5>, <Same, register_1>, SearchForOperator_Next
 
-# SwapAndJumpIfEquals <Left, register_5> /*compare this */, <Same, register_1> /* with this */, <Same, register_4> /* swap with this if equals */, SearchForOperator_Next /* and Jump here if equals */
-# This will save 8 operators
-# Power() = 50 * 50 * 50 * cell_size = 12 500 000
-  JumpIfEquals <Left, register_5>, <Same, register_1>, SearchForOperator_Left
-  JumpIfEquals <Right, register_5>, <Same, register_1>, SearchForOperator_Right
-  JumpIfEquals <Up, register_5>, <Same, register_1>, SearchForOperator_Up
-  JumpIfEquals <Down, register_5>, <Same, register_1>, SearchForOperator_Down
   Increment register_5
   JumpIfEquals register_5, size_of_cell, NotFoundAround
   Jump SearchForOperator
-
-SearchForOperator_Left:
-  Swap <Left, register_5>, <Same, register_4>
-  Jump SearchForOperator_Next
-
-SearchForOperator_Right:
-  Swap <Right, register_5>, <Same, register_4>
-  Jump SearchForOperator_Next
-
-SearchForOperator_Up:
-  Swap <Up, register_5>, <Same, register_4>
-  Jump SearchForOperator_Next
-
-SearchForOperator_Down:
-  Swap <Down, register_5>, <Same, register_4>
-  Jump SearchForOperator_Next
 
 SearchForOperator_Next:
   Increment register_4
@@ -130,40 +110,14 @@ Found:
   Jump Move
 
 NotFoundAround:
-  SetRandom register_1, 4
+  SetRandomDirection direction_register_1
   Set register_3, size_of_cell
   Jump Move
 
 # Moves content of current cell starting from register_3 position to the direction specified with register_1, jumps into register_2 afterwards
 Move:
   Move_Loop:
-# SwapAndJumpIfEquals register_1 /* compare this */, 0 /* to this */, <Left, register_3> /* if equals swap this */, <Same, register_3> /* with this */, Move_Next /* and jump here if equals */
-# Power() = 10 * cell_size * 50 * 50 * cell_size = 250 000 000
-# This will save 8 operators as well
-# Much better approach - new register - direction_register_1 + new command SetRandomDirection direction_register_1
-# And new form of reference which takes direction_register_1
-# - 12 operators
-
-
-    JumpIfEquals register_1, 0, Move_Swap_Left
-    JumpIfEquals register_1, 1, Move_Swap_Right
-    JumpIfEquals register_1, 2, Move_Swap_Up
-    JumpIfEquals register_1, 3, Move_Swap_Down
-    Jump End
-
-    Move_Swap_Left:
-      Swap <Left, register_3>, <Same, register_3>
-      Jump Move_Next
-    Move_Swap_Right:
-      Swap <Right, register_3>, <Same, register_3>
-      Jump Move_Next    
-    Move_Swap_Up:
-      Swap <Up, register_3>, <Same, register_3>
-      Jump Move_Next
-    Move_Swap_Down:
-      Swap <Down, register_3>, <Same, register_3>
-      Jump Move_Next
-  Move_Next:
+    Swap <direction_register_1, register_3>, <Same, register_3>
     Increment register_3
     JumpIfEquals register_3, size_of_cell, End
     Jump Move_Loop
