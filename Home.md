@@ -86,19 +86,19 @@ Get_Copy_Offset_Loop:
 Start:
 # register_1 - index of command we search for
 # register_4 - index of where we put command if we've found it
-# register_5 - index of command we check in other cells
+# register_2 - index of command we check in other cells
 # direction_register_1 - random direction excluding Same
 
 Loop:
-  Set register_5, 0
+  Set register_2, 0
   SetRandomDirection direction_register_1
 
 SearchForOperator:
-  SwapIfEquals <direction_register_1, register_5>, <Same, register_1>, <Same, register_4>
-  JumpIfEquals <direction_register_1, register_5>, <Same, register_1>, SearchForOperator_Next
+  SwapIfEquals <direction_register_1, register_2>, <Same, register_1>, <Same, register_4>
+  JumpIfEquals <direction_register_1, register_2>, <Same, register_1>, SearchForOperator_Next
 
-  Increment register_5
-  JumpIfEquals register_5, size_of_cell, NotFoundAround
+  Increment register_2
+  JumpIfEquals register_2, size_of_cell, NotFoundAround
   Jump SearchForOperator
 
 SearchForOperator_Next:
