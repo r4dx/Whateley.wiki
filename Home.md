@@ -85,6 +85,7 @@ Start:
 # register_1 - index of command we search for
 # register_4 - index of where we put command if we've found it
 # register_5 - index of command we check in other cells
+# direction_register_1 - random direction excluding Same
 
 Loop:
   Set register_5, 0
@@ -105,13 +106,11 @@ SearchForOperator_Next:
   Jump Loop
  
 Found:
-  SetRandom register_1, 4
   Set register_3, Space_For_Copy
   Jump Move
 
 NotFoundAround:
-  SetRandomDirection direction_register_1
-  Set register_3, size_of_cell
+  Set register_3, 0
   Jump Move
 
 # Moves content of current cell starting from register_3 position to the direction specified with register_1, jumps into register_2 afterwards
