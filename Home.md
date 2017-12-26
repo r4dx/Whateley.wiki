@@ -193,7 +193,7 @@ Membrane is key element in living cell - it plays role as a barrier protecting c
 | UnswappableFrom Up | UnswappableFrom Up | UnswappableFrom Up |
 |---------------------|-------------------|--------------------|
 | UnswappableFrom Left | UnswappableFrom Up | UnswappableFrom Right |
-| UnswappableFrom Left | <Cell We Protect> | UnswappableFrom Right |
+| UnswappableFrom Left | Cell We Protect | UnswappableFrom Right |
 | UnswappableFrom Left | UnswappableFrom Down | UnswappableFrom Right |
 | UnswappableFrom Down | UnswappableFrom Down | UnswappableFrom Down |
 
