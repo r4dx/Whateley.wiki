@@ -186,6 +186,8 @@ See probabilities.xlsx for more formulas.
 Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
 The probability is very dependent on number of commands required to implement self-replication.
 
+### Is it possible to create a membrane
+
 # Links
 ## Biology
 1. [RNA world](https://en.wikipedia.org/wiki/RNA_world)
