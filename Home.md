@@ -58,6 +58,7 @@ Direction registers are registers that contain direction and initialize with "Sa
 | JumpIfEquals _cell_address_ | Jumps to _cell_address_ (offset within cell size) |
 | SetRandomDirection _direction_register_ | Sets _direction_register_ to random value excluding Same |
 | SwapIfEquals _reference1_, _reference2_, _reference3_ | Swaps content of _reference1_ with content of _reference3_ if operator by _reference1_ equals to operator by _reference2_ |
+| UnSwappableFrom _direction_ | Prevents swapping from _direction_. |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -186,11 +187,14 @@ See probabilities.xlsx for more formulas.
 Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
 The probability is very dependent on number of commands required to implement self-replication.
 
-### Is it possible to create a plasmalemma
-Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass.
+### Creating plasmalemma
+Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass so we'll definitely need this to progress. Real membrane consist of lipid bilayer which restricts most of interactions and also has protein additions which allow elements to bypass membrane in both directions. This lead me to new operator UnSwappableFrom <Direction> which prevents swapping from specified direction. Thus making plasmalemma easy to implement - see example below.
 
-Consider congregation of cells:
-
+| UnswappableFrom Up | UnswappableFrom Up | UnswappableFrom Up |
+| UnswappableFrom Left | UnswappableFrom Up | UnswappableFrom Right |
+| UnswappableFrom Left | <Cell We Protect> | UnswappableFrom Right |
+| UnswappableFrom Left | UnswappableFrom Down | UnswappableFrom Right |
+| UnswappableFrom Down | UnswappableFrom Down | UnswappableFrom Down |
 
 # Links
 ## Biology
@@ -207,5 +211,5 @@ Consider congregation of cells:
 1. [Wireworld](https://en.wikipedia.org/wiki/Wireworld)
 
 ## Turing completeness
-1. [Turin completeness](https://en.wikipedia.org/wiki/Turing_completeness)
+1. [Turing completeness](https://en.wikipedia.org/wiki/Turing_completeness)
 1. [Turing tarpit](https://en.wikipedia.org/wiki/Turing_tarpit)
