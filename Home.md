@@ -186,13 +186,18 @@ See probabilities.xlsx for more formulas.
 Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
 The probability is very dependent on number of commands required to implement self-replication.
 
-### Is it possible to create a membrane
+### Is it possible to create a plasmalemma
+Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass.
+
+Consider congregation of cells:
+
 
 # Links
 ## Biology
 1. [RNA world](https://en.wikipedia.org/wiki/RNA_world)
 1. [Abiogenesis](https://en.wikipedia.org/wiki/Abiogenesis)
 1. [Calculating The Odds That Life Could Begin By Chance](http://www.science20.com/stars_planets_life/calculating_odds_life_could_begin_chance)
+1. https://en.wikipedia.org/wiki/Cell_membrane
 
 ## Self-replication
 1. [John Von Neumann Theory of Self-replicating Automata](http://cba.mit.edu/events/03.11.ASE/docs/VonNeumann.pdf)
