@@ -58,7 +58,7 @@ Direction registers are registers that contain direction and initialize with "Sa
 | JumpIfEquals _cell_address_ | Jumps to _cell_address_ (offset within cell size) |
 | SetRandomDirection _direction_register_ | Sets _direction_register_ to random value excluding Same |
 | SwapIfEquals _reference1_, _reference2_, _reference3_ | Swaps content of _reference1_ with content of _reference3_ if operator by _reference1_ equals to operator by _reference2_ |
-| UnSwappableFrom _direction_ | Prevents swapping from _direction_. |
+| UnSwappableFrom _direction1_, _direction2_ | Prevents swapping from _direction1_ and _direction2_. |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -139,18 +139,19 @@ Space_For_Copy:
 So the vocabulary size is sum of word power of each operator - operator power is amount of all possible combinations of operator and its arguments. See docs/probabilities.xlsx for calculations on vocabulary sizes with different parameters. 
 
 Basically here's the formula for vocabulary size:
-Vocabulary_size = Power(Set) + Power(Increment) + Power(JumpIfEquals_reg) + Power(JumpIfEquals_ref) + Power(Jump) + Power(SetRandomDirection) + Power(SwapIfEquals) + Power(Stop)
+Vocabulary_size = Power(Set) + Power(Increment) + Power(JumpIfEquals_reg) + Power(JumpIfEquals_ref) + Power(Jump) + Power(SetRandomDirection) + Power(SwapIfEquals) + Power(Stop) + Power(UnswappableFrom)
 
-Vocabulary_size = Number_of_Registers * Power(Number) + Number_of_Registers + Number_of_Registers * Power(Number) * size_of_cell + Power_reference<sup>2</sup> * size_of_cell + size_of_cell + 1 + Power_reference<sup>3</sup> + 1
+Vocabulary_size = Number_of_Registers * Power(Number) + Number_of_Registers + Number_of_Registers * Power(Number) * size_of_cell + Power_reference<sup>2</sup> * size_of_cell + size_of_cell + 1 + Power_reference<sup>3</sup> + 1 + Number_of_Directions<sup>2</sup>
 
 Assume
 Power_reference = (Number_of_Directions + Number_of_Direction_registers) * Number_of_Registers = 6 * Number_of_Registers
 
 N.B. We've assume (Number_of_Directions + Number_of_Direction_registers) is constant and is 6 as there are predefined number of direction in 2d table and Number_of_Direction_registers is assumed minimal and 1.
+The same with Number_of_Directions<sup>2</sup> = 25.
 
 thus
 
-Vocabulary_size = 216 * Number_of_Registers<sup>3</sup> + 36 * size_of_cell * Number_of_Registers<sup>2</sup> + Number_of_Registers * Power(Number) * size_of_cell + Number_of_Registers * Power(Number) + size_of_cell + Number_of_Registers + 2
+Vocabulary_size = 216 * Number_of_Registers<sup>3</sup> + 36 * size_of_cell * Number_of_Registers<sup>2</sup> + Number_of_Registers * Power(Number) * size_of_cell + Number_of_Registers * Power(Number) + size_of_cell + Number_of_Registers + 27
 
 O(Vocabulary_size) = Number_of_Registers<sup>3</sup> + size_of_cell * Number_of_Registers<sup>2</sup> + Number_of_Registers * Power(Number)
 
@@ -185,17 +186,16 @@ See probabilities.xlsx for more formulas.
 
 ### Chance of generating self-replication cell
 Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
+
 The probability is very dependent on number of commands required to implement self-replication.
 
 ### Creating plasmalemma
-Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass so we'll definitely need this to progress. Real membrane consist of lipid bilayer which restricts most of interactions and also has protein additions which allow elements to bypass membrane in both directions. This lead me to new operator UnSwappableFrom <Direction> which prevents swapping from specified direction. Thus making plasmalemma easy to implement - see example below.
+Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass so we'll definitely need this to progress. Real membrane consist of lipid bilayer which restricts most of interactions and also has protein additions which allow elements to bypass membrane in both directions. This lead me to new operator UnSwappableFrom Direction, Direction which prevents swapping from 2 specified directions. Thus making plasmalemma easy to implement - see example below.
 
-| UnswappableFrom Up | UnswappableFrom Up | UnswappableFrom Up |
+| UnswappableFrom Left, Up | UnswappableFrom Up, Up | UnswappableFrom Up, Right |
 |---------------------|-------------------|--------------------|
-| UnswappableFrom Left | UnswappableFrom Up | UnswappableFrom Right |
-| UnswappableFrom Left | Cell We Protect | UnswappableFrom Right |
-| UnswappableFrom Left | UnswappableFrom Down | UnswappableFrom Right |
-| UnswappableFrom Down | UnswappableFrom Down | UnswappableFrom Down |
+| UnswappableFrom Left, Left | Content we protect | UnswappableFrom Right, Right |
+| UnswappableFrom Left, Down | UnswappableFrom Down, Down | UnswappableFrom Right, Down |
 
 # Links
 ## Biology
