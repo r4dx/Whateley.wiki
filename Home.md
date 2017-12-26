@@ -191,6 +191,7 @@ The probability is very dependent on number of commands required to implement se
 Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass so we'll definitely need this to progress. Real membrane consist of lipid bilayer which restricts most of interactions and also has protein additions which allow elements to bypass membrane in both directions. This lead me to new operator UnSwappableFrom <Direction> which prevents swapping from specified direction. Thus making plasmalemma easy to implement - see example below.
 
 | UnswappableFrom Up | UnswappableFrom Up | UnswappableFrom Up |
+|---------------------|-------------------|--------------------|
 | UnswappableFrom Left | UnswappableFrom Up | UnswappableFrom Right |
 | UnswappableFrom Left | <Cell We Protect> | UnswappableFrom Right |
 | UnswappableFrom Left | UnswappableFrom Down | UnswappableFrom Right |
