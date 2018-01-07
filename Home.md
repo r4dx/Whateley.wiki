@@ -190,6 +190,7 @@ Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
 The probability is very dependent on number of commands required to implement self-replication and is very low (1,3 x 10<sup>-132</sup>).
 So the number one goal is to figure out how to improve that chance.
 Here are the options I've come by
+
 | Option | Description |
 |--------|-------------|
 | Parallelizing generation of cells | It's possible to parallelize generation of cells and so increase chances to get self-replicating cell. |
