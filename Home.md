@@ -187,7 +187,18 @@ See probabilities.xlsx for more formulas.
 ### Chance of generating self-replication cell
 Probability = (1 &frasl; vocabulary_size)<sup>commands_to_self_replicate</sup>
 
-The probability is very dependent on number of commands required to implement self-replication.
+The probability is very dependent on number of commands required to implement self-replication and is very low (1,3 x 10<sup>-132</sup>).
+So the number one goal is to figure out how to improve that chance.
+Here are the options I've come by
+| Option | Description |
+|--------|-------------|
+| Parallelizing generation of cells | It's possible to parallelize generation of cells and so increase chances to get self-replicating cell. |
+| Making each command in self-replication algorithm more common that other commands | Will do but kind of cheat |
+| Figuring out if cell interactions help | It's unclear at this point if cell interactions in environment and active recombination will actually increase chances or the opposite. |
+
+It seems like a goal of the experiment to make environmental rules of how cells interact with each other significantly increase chances of getting self-replication. If we can arrange that - it'll be perfect to actually parallelize cell execution to further increase probability. 
+
+First let's see how current rules affect the process.
 
 ### Creating plasmalemma
 Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass so we'll definitely need this to progress. Real membrane consist of lipid bilayer which restricts most of interactions and also has protein additions which allow elements to bypass membrane in both directions. This lead me to new operator UnSwappableFrom Direction, Direction which prevents swapping from 2 specified directions. Thus making plasmalemma easy to implement - see example below.
