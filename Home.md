@@ -194,7 +194,7 @@ Here are the options I've come by
 | Option | Description |
 |--------|-------------|
 | Parallelizing generation of cells | It's possible to parallelize generation of cells and so increase chances to get self-replicating cell. |
-| Making each command in self-replication algorithm more common that other commands | Will do but kind of cheat |
+| Making each command in self-replication algorithm more common in environment comparing to other commands | Will do but it looks like a tautology - in order to create environment where self-replication is highly possible we directly adjust chances to generate such algorithm. |
 | Figuring out if cell interactions help | It's unclear at this point if cell interactions in environment and active recombination will actually increase chances or the opposite. |
 
 It seems like a goal of the experiment to make environmental rules of how cells interact with each other significantly increase chances of getting self-replication. If we can arrange that - it'll be perfect to actually parallelize cell execution to further increase probability. 
