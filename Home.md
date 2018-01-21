@@ -59,6 +59,7 @@ Direction registers are registers that contain direction and initialize with "Sa
 | SetRandomDirection _direction_register_ | Sets _direction_register_ to random value excluding Same |
 | SwapIfEquals _reference1_, _reference2_, _reference3_ | Swaps content of _reference1_ with content of _reference3_ if operator by _reference1_ equals to operator by _reference2_ |
 | SwapCell _direction_register_, _register_ | Swaps content of current cell starting with index stored in register with cell in specified direction. |
+| CompareCurrentBlocks offset1=_register1_, offset2=_register2_, size=_register3_ | Compares current cell block [offset1; size) with [offset2; offset2 + size). Sets register_1 with index of first difference in first block and register_3 with the same index in second block. |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -74,18 +75,10 @@ Nonetheless let's consider some examples on how to implement self-replication in
 
 Here's one of possible self-replicating algorithms:
 ```
-# Copy can take more than 1 iteration, Get_Copy_Offset checks what's being copied before and sets register_3 with offset of where to copy new findings and register_1 with offset of command we currently search.
-Get_Copy_Offset:
-  Set register_3, Space_For_Copy
-  Set register_1, 0
-  JumpIfEquals <Same, register_1>, <Same, register_3>, Get_Copy_Offset_Loop
-  Jump Start
-
-Get_Copy_Offset_Loop:
-  Increment register_3
-  Increment register_1
-  JumpIfEquals register_1, Space_For_Copy, Found
-  JumpIfEquals <Same, register_1>, <Same, register_3>, Get_Copy_Offset_Loop
+# Set register_1, 0 this is unnecessary - registers will be initialized with 0 on each execution
+Set register_2, Space_For_Copy
+CompareCurrentCellBlocks register_1, register_2, register_2 # CompareCurrentCellBlocks offset_1, offset_2, size
+JumpIfEquals register_1, Space_For_Copy, Found
 
 Start:
 # register_1 - index of command we search for
