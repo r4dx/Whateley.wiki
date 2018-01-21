@@ -58,7 +58,7 @@ Direction registers are registers that contain direction and initialize with "Sa
 | JumpIfEquals _cell_address_ | Jumps to _cell_address_ (offset within cell size) |
 | SetRandomDirection _direction_register_ | Sets _direction_register_ to random value excluding Same |
 | SwapIfEquals _reference1_, _reference2_, _reference3_ | Swaps content of _reference1_ with content of _reference3_ if operator by _reference1_ equals to operator by _reference2_ |
-| UnSwappableFrom _direction1_, _direction2_ | Prevents swapping from _direction1_ and _direction2_. |
+| SwapCell _direction_register_, _register_ | Swaps content of current cell starting with index stored in register with cell in specified direction. |
 
 ## Reserved words
 | Reserved word  | Description                                         |
@@ -192,14 +192,6 @@ Here are the options I've come by
 It seems like a goal of the experiment to make environmental rules of how cells interact with each other significantly increase chances of getting self-replication. If we can arrange that - it'll be perfect to actually parallelize cell execution to further increase probability. 
 
 First let's see how current rules affect the process.
-
-### Creating plasmalemma
-Membrane is key element in living cell - it plays role as a barrier protecting cell from outer world but also selectively allows some molecules to pass so we'll definitely need this to progress. Real membrane consist of lipid bilayer which restricts most of interactions and also has protein additions which allow elements to bypass membrane in both directions. This lead me to new operator UnSwappableFrom Direction, Direction which prevents swapping from 2 specified directions. Thus making plasmalemma easy to implement - see example below.
-
-| UnswappableFrom Left, Up | UnswappableFrom Up, Up | UnswappableFrom Up, Right |
-|---------------------|-------------------|--------------------|
-| UnswappableFrom Left, Left | Content we protect | UnswappableFrom Right, Right |
-| UnswappableFrom Left, Down | UnswappableFrom Down, Down | UnswappableFrom Right, Down |
 
 # Links
 ## Biology
