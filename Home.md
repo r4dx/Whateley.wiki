@@ -113,19 +113,11 @@ SearchForOperator_Next:
  
 Found:
   Set register_3, Space_For_Copy
-  Jump Move
+  SwapCell dir_register_1, register_3
 
 NotFoundAround:
   Set register_3, 0
-  Jump Move
-
-# Moves content of current cell starting from register_3 position to the direction specified with register_1
-Move:
-  Move_Loop:
-    Swap <direction_register_1, register_3>, <Same, register_3>
-    Increment register_3
-    JumpIfEquals register_3, size_of_cell, End
-    Jump Move_Loop
+  SwapCell dir_register_1, register_3
 
 End:
   Stop
