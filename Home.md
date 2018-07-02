@@ -184,7 +184,19 @@ Here are the options I've come by
 
 It seems like a goal of the experiment to make environmental rules of how cells interact with each other significantly increase chances of getting self-replication. If we can arrange that - it'll be perfect to actually parallelize cell execution to further increase probability. 
 
-First let's see how current rules affect the process.
+### Monte Carlo simulation - does cell interactions help?
+Let's figure out if cell interaction process is better than just randomly drawing cell content. 
+N.B. Cell interaction is crucial part of this experiment independently from generating self-replicating cell as it's required for self-replication to work.
+
+Basically we need to define how cell interaction process affects getting specific sequence of commands in a cell so it's convenient to run a limited experiment with only a subset of our domain:
+1. Only 2 cells (minimum for interaction to happen)
+1. Only 2 directions
+1. Subset of commands to run simulation on (how much is enough?)
+1. Our goal is to generate this sequence of commands:
+```
+```
+
+The probability of generating this sequence from start is !!!!!!!!!!!!, let's run Monte Carlo simulation to figure out probability of getting this sequence after 1000 of iterations of emulation.
 
 # Links
 ## Biology
