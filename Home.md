@@ -195,6 +195,12 @@ Basically we need to define how cell interaction process affects getting specifi
 1. Our goal is to generate this sequence of commands:
 ```
 ```
+1. Run simulation N times each time getting probability of finding this sequence in any of K steps
+1. Apply emperical rule
+1. Calculate mean probability
+1. Calculate standard_deviation = square_root_of(Sum(current_probability - mean_probability) / N)
+1. 95% confidence level that this is what we'll get in real example: mean_probability +/- standard_deviation * 1,96 * 10 % 
+1. Let's assume error margin must be less than 5%
 
 The probability of generating this sequence from start is !!!!!!!!!!!!, let's run Monte Carlo simulation to figure out probability of getting this sequence after 1000 of iterations of emulation.
 
