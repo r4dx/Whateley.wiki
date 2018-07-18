@@ -55,7 +55,7 @@ Direction registers are registers that contain direction and initialize with "Sa
 | Increment _register_ | Increments _register_'s value |
 | JumpIfEquals _reference1_, _reference2_, _cell_address_ | Jumps to _cell_address_ (offset within cell size)  if operator by _reference1_ equals operator by reference _reference2_ |
 | JumpIfEquals _register_, _number_, _cell_address_ | Jumps to _cell_address_ (offset within cell size)  if _register_ equals _number_ |
-| JumpIfEquals _cell_address_ | Jumps to _cell_address_ (offset within cell size) |
+| Jump _cell_address_ | Jumps to _cell_address_ (offset within cell size) |
 | SetRandomDirection _direction_register_ | Sets _direction_register_ to random value excluding Same |
 | SwapIfEquals _reference1_, _reference2_, _reference3_ | Swaps content of _reference1_ with content of _reference3_ if operator by _reference1_ equals to operator by _reference2_ |
 | SwapCell _direction_register_, _register_ | Swaps content of current cell starting with index stored in register with cell in specified direction. |
