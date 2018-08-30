@@ -28,6 +28,15 @@ Eeagl (pronounced ˈēgəl as eagle, "answers place" in R'lyehian) is imperative
 ### Dealing with infinite loops
 There's limit on how many operators can be executed inside one cell. Execution is passed to next cell when this limit is reached.
 Current limit is 10000 * size_of_cell.
+Let's calculate the limit.
+
+Assumptions
+1. The maximum amount of loops in cell is size_of_cell / 2 - one command to change counter, one to conditionally jump
+1. The maximum allowed loop iterations are size_of_cell<sup>Number_Of_Registers</sup> (for nested loops)
+
+Thus
+1. Number_Of_Registers / 2 * size_of_cell<sup>4</sup>
+1. 3 / 2 * 40 * 40 = 3 840 000
 
 ## Memory model
 1. Memory address - cell:x, cell:y, index
